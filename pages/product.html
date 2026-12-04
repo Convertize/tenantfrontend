@@ -12,8 +12,10 @@
       </ul>
       {% endif %}
       <div class="gallery__main" tabindex="0" aria-label="Fotos do produto">
-        {% for url in product.images %}{% set ss = url | image_srcset('medium', 'big') %}<img id="foto-{{ loop.index }}" src="{{ url | image_url('medium') }}"{% if ss %} srcset="{{ ss }}" sizes="(min-width: 720px) 45vw, 100vw"{% endif %} alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
+        {#- celular baixa a medium (LCP), desktop a big; foto sem variante = a original nos dois -#}
+        {% for url in product.images %}{% set medium = url | image_url('medium') %}{% set big = url | image_url('big') %}<picture>{% if big != medium %}<source media="(min-width: 720px)" srcset="{{ big }}">{% endif %}<img id="foto-{{ loop.index }}" src="{{ medium }}" alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}></picture>{% else %}<div class="gallery__none"></div>{% endfor %}
       </div>
+      {% include "snippets/wishlist.html" %}
     </div>
     <div class="info">
       {% if product.brand %}<p class="info__brand">{{ product.brand }}</p>{% endif %}
@@ -37,8 +39,28 @@
         <input id="qtd" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric">
         <button class="btn" type="submit" name="add_cart" value="1">Comprar</button>
       </form>
+      <div class="prog" data-cvz-progressive></div>
+      {% if product.sku_id %}
+      <form class="freight" action="/freight/shipping-simulation/" method="get" data-cvz-load="freight">
+        <input type="hidden" name="sku" value="{{ product.sku_id }}">
+        <label for="cep">Calcule o frete e o prazo</label>
+        <div class="freight__row"><input id="cep" name="zipcode" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9" required><button type="submit">Calcular</button></div>
+        <div data-cvz-freight-out aria-live="polite"></div>
+      </form>
+      <noscript><style>.freight { display: none; }</style></noscript>
+      {% endif %}
       {% else %}
       <p class="buy__out">Produto indisponível no momento.</p>
+      {% if product.sku_id %}
+      <form class="notify" action="{{ product.url }}/avise-me" method="get" data-cvz-load="notify">
+        <p class="notify__title">Avise-me quando chegar</p>
+        <input type="hidden" name="sku" value="{{ product.sku_id }}">
+        <label class="sr" for="avise-nome">Nome</label><input id="avise-nome" name="name" placeholder="Seu nome" autocomplete="name" required>
+        <label class="sr" for="avise-email">E-mail</label><input id="avise-email" name="email" type="email" placeholder="Seu e-mail" autocomplete="email" required>
+        <button class="btn" type="submit">Avise-me</button>
+        <p class="notify__out" data-cvz-notify-out aria-live="polite"></p>
+      </form>
+      {% endif %}
       {% endif %}
     </div>
   </div>
@@ -49,4 +71,5 @@
   </section>
   {% endif %}
 </div>
+<div class="wrap recs" data-cvz-recommendations data-limit="8" data-title="Você também pode gostar"></div>
 <div class="zone">{% sections "product-bottom", "convertize@product-shelf", "convertize@html", "convertize@banner", "convertize@app-download" %}</div>
