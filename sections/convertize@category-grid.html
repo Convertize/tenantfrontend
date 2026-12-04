@@ -5,7 +5,7 @@
   <ul class="cz-areas__list">
     {% for b in section.blocks %}{% set it = b.settings %}
     <li>
-      <a class="cz-areas__item" href="{{ it.link or '#' }}">
+      <a class="cz-areas__item" href="{{ it.link or '#' }}" data-cvz-event="shortcut_click" data-cvz-label="{{ it.title }}">
         <span class="cz-areas__img">{% if it.image %}<img src="{{ it.image }}" alt="" loading="lazy" width="160" height="160">{% endif %}</span>
         {% if it.title %}<span class="cz-areas__name">{{ it.title }}</span>{% endif %}
       </a>

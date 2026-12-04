@@ -5,7 +5,7 @@
   <div class="cz-carousel__track" tabindex="0" aria-roledescription="carrossel" aria-label="{{ st.title or 'Destaques' }}">
     {% for b in section.blocks %}{% set sl = b.settings %}{% if sl.image %}
     <div class="cz-carousel__slide" aria-roledescription="slide" aria-label="{{ loop.index }} de {{ loop.length }}">
-      {% if sl.link %}<a href="{{ sl.link }}">{% endif %}
+      {% if sl.link %}<a href="{{ sl.link }}" data-cvz-event="banner_click" data-cvz-label="{{ sl.alt }}">{% endif %}
       <picture>
         {% if sl.image_mobile %}<source media="(max-width: 640px)" srcset="{{ sl.image_mobile }}">{% endif %}
         <img src="{{ sl.image }}" alt="{{ sl.alt }}"{% if not loop.first %} loading="lazy"{% endif %}>

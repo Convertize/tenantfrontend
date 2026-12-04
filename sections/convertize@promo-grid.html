@@ -4,7 +4,7 @@
   {% if st.title %}<h2 class="cz-promo__title">{{ st.title }}</h2>{% endif %}
   <ul class="cz-promo__grid cz-promo__grid--{{ st.layout or 'mosaic' }}">
     {% for b in section.blocks %}{% set it = b.settings %}{% if it.image %}
-    <li>{% if it.link %}<a href="{{ it.link }}">{% endif %}<img src="{{ it.image }}" alt="{{ it.alt }}" loading="lazy">{% if it.link %}</a>{% endif %}</li>
+    <li>{% if it.link %}<a href="{{ it.link }}" data-cvz-event="banner_click" data-cvz-label="{{ it.alt }}">{% endif %}<img src="{{ it.image }}" alt="{{ it.alt }}" loading="lazy">{% if it.link %}</a>{% endif %}</li>
     {% endif %}{% endfor %}
   </ul>
 </div>

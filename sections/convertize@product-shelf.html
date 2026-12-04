@@ -10,13 +10,13 @@
     </div>
     {% if listing and listing.url and not st.products %}<a class="cz-shelf__all" href="{{ listing.url }}">Ver todos <span aria-hidden="true">›</span></a>{% endif %}
   </div>
-  <ul class="cz-shelf__list">
+  <ul class="cz-shelf__list" data-cvz-list="{{ st.title or 'Prateleira' }}">
     {% for p in items %}
-    <li class="cz-shelf__item">
+    <li class="cz-shelf__item" data-cvz-item='{{ {"product": p.id, "sku": p.sku_id or none, "name": p.name, "price": p.price, "brand": p.brand} | tojson }}'>
       <div class="cz-shelf__media">
         <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</a>
         {% if p.available %}
-        <form method="post" action="{{ p.url }}">
+        <form method="post" action="{{ p.url }}" data-cvz-buy>
           <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
           <input type="hidden" name="quantity" value="1">
           <button class="cz-shelf__add" type="submit" name="add_cart" value="1" aria-label="Adicionar {{ p.name }} ao carrinho"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>

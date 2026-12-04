@@ -1,7 +1,7 @@
 {%- set st = section.settings -%}
 {% if st.image %}
 <div class="cz-banner">
-  {% if st.link %}<a href="{{ st.link }}">{% endif %}
+  {% if st.link %}<a href="{{ st.link }}" data-cvz-event="banner_click" data-cvz-label="{{ st.alt }}">{% endif %}
   <picture>
     {% if st.image_mobile %}<source media="(max-width: 640px)" srcset="{{ st.image_mobile }}">{% endif %}
     <img src="{{ st.image }}" alt="{{ st.alt }}"{% if st.width and st.height %} width="{{ st.width }}" height="{{ st.height }}"{% endif %}>

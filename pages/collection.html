@@ -1,7 +1,7 @@
 <div class="wrap listing">
   <header class="listing__head">
     <nav class="crumbs" aria-label="Você está em"><a href="{{ url_for('home') }}">Início</a><span aria-hidden="true">›</span><span>{% if collection.kind == "search" %}Busca{% else %}{{ collection.title }}{% endif %}</span></nav>
-    <h1>{% if collection.kind == "search" %}Busca por “{{ query }}”{% else %}{{ collection.title }}{% endif %}</h1>
+    <h1{% if collection.kind == "search" %} data-cvz-search="{{ query }}" data-cvz-total="{{ results.total }}"{% endif %}>{% if collection.kind == "search" %}Busca por “{{ query }}”{% else %}{{ collection.title }}{% endif %}</h1>
     <p class="listing__count">{{ results.total }} {{ "produto" if results.total == 1 else "produtos" }}</p>
     {% if collection.description %}<div class="rich">{{ collection.description }}</div>{% endif %}
   </header>
@@ -29,7 +29,7 @@
       </nav>
       {% endif %}
       {% if results["items"] %}
-      <div class="grid">
+      <div class="grid" data-cvz-list="{{ 'Busca' if collection.kind == 'search' else collection.title }}">
         {% for card in results["items"] %}{% include "snippets/product-card.html" %}{% endfor %}
       </div>
       {% include "snippets/pagination.html" %}

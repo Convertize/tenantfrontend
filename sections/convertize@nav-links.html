@@ -2,7 +2,7 @@
 <nav class="cz-nav" aria-label="{{ section.settings.label or 'Atalhos' }}">
   <ul class="cz-nav__list">
     {% for b in section.blocks %}{% set it = b.settings %}{% if it.label %}
-    <li><a class="cz-nav__link{% if it.highlight %} cz-nav__link--hl{% endif %}" href="{{ it.link or '#' }}">{{ it.label }}</a></li>
+    <li><a class="cz-nav__link{% if it.highlight %} cz-nav__link--hl{% endif %}" href="{{ it.link or '#' }}" data-cvz-event="menu_click" data-cvz-label="{{ it.label }}">{{ it.label }}</a></li>
     {% endif %}{% endfor %}
   </ul>
 </nav>

@@ -1,4 +1,5 @@
 {%- set card = product -%}
+<script type="application/json" id="cvz-product">{{ {"type": "product", "product": product.id, "sku": product.sku_id, "name": product.name, "price": product.price, "brand": product.brand, "categories": product.categories | map(attribute="name") | list, "url": product.url} | tojson }}</script>
 <div class="wrap product">
   <nav class="crumbs" aria-label="Você está em">
     <a href="{{ url_for('home') }}">Início</a>{% for c in product.categories %}<span aria-hidden="true">›</span><a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
@@ -30,7 +31,7 @@
     <div class="buy">
       {% include "snippets/price.html" %}
       {% if product.available %}
-      <form class="buy__form" method="post" action="{{ product.url }}">
+      <form class="buy__form" method="post" action="{{ product.url }}" data-cvz-buy>
         <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
         <label class="sr" for="qtd">Quantidade</label>
         <input id="qtd" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric">

@@ -17,6 +17,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page_title }}</title>
 <link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
+<script src="{{ 'theme.js' | asset_url }}" defer></script>
 <style>:root{ {%- for key, default in colors %}--color-{{ key | replace('_', '-') }}:{{ s['color_' ~ key] or default }};{% endfor %}--font:{{ fonts.get(s.font, fonts.system) | safe }}}</style>
 </head>
 <body id="topo">
@@ -42,13 +43,14 @@
       <a href="{{ url_for('cart') }}#/carrinho" class="cart">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Z M8 9l4-6 4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <span>Carrinho</span>
-        {%- if cart.item_count %}<b class="cart__count"><span class="sr">itens no carrinho: </span>{{ cart.item_count }}</b>{% endif %}
+        <b class="cart__count" data-cvz-cart-count{% if not cart.item_count %} hidden{% endif %}><span class="sr">itens no carrinho: </span>{{ cart.item_count or 0 }}</b>
       </a>
     </nav>
   </div>
   <div class="zone zone--nav">{% sections "nav", "convertize@nav-links" %}</div>
 </header>
 <div class="zone zone--top">{% sections "header" %}</div>
+<p class="sr" role="status" data-cvz-status></p>
 <main id="conteudo" class="main">
 {{ content_for_layout }}
 </main>
