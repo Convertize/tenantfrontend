@@ -116,6 +116,8 @@ h1 { font-size: clamp(1.375rem, 3.4vw, 1.75rem); margin: 0 0 8px; }
 .gallery__thumbs img { display: block; object-fit: contain; }
 @media (min-width: 900px) { .gallery__thumbs { display: flex; } }
 .gallery__main { flex: 1; min-width: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: var(--radius); background: var(--color-surface); border: 1px solid var(--color-border); }
+.gallery { position: relative; }
+.gallery__main picture { display: contents; }
 .gallery__main img { flex: 0 0 100%; scroll-snap-align: start; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .gallery__none { width: 100%; aspect-ratio: 1; }
 .info__brand { margin: 0 0 4px; font-size: .875rem; font-weight: 600; color: var(--color-primary); }
@@ -169,5 +171,23 @@ h1 { font-size: clamp(1.375rem, 3.4vw, 1.75rem); margin: 0 0 8px; }
 .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--color-border); font-size: .75rem; color: var(--color-muted); }
 .footer__legal p { margin: 2px 0; }
 .footer__top { padding: 4px 12px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text); text-decoration: none; white-space: nowrap; }
+
+/* mecânicas: o que aparece na primeira pintura; o resto em mechanics.css (baixa com a 1ª mecânica) */
+.toast { position: fixed; left: 50%; bottom: 16px; z-index: 30; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 12px 16px; border-radius: 8px; background: var(--color-text); color: #fff; font-size: .875rem; box-shadow: 0 4px 16px rgb(0 0 0 / .2); }
+.toast:empty { padding: 0; box-shadow: none; }
+.toast button { margin-left: 8px; padding: 0; border: 0; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.fav { position: absolute; top: 0; right: 0; z-index: 1; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--color-muted); }
+.fav[aria-pressed="true"] { color: var(--color-offer); }
+.fav[aria-busy] { opacity: .5; }
+.recs { min-height: 1px; margin-top: 28px; }
+.freight, .notify { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--color-border); font-size: .875rem; }
+.freight label, .notify__title { display: block; margin: 0 0 6px; font-weight: 700; }
+.freight__row { display: flex; gap: 8px; }
+.freight button, .mc__coupon button { padding: 6px 14px; border: 1px solid var(--color-primary); border-radius: 999px; background: none; color: var(--color-primary); font: inherit; font-weight: 600; cursor: pointer; }
+.freight input, .notify input { flex: 1; min-width: 0; width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--color-border); border-radius: 8px; }
+.notify input { margin-bottom: 8px; }
+.notify .btn { width: 100%; }
+.fav::before { content: ""; width: 20px; height: 20px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z' fill='none' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fav[aria-pressed="true"]::before { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z' fill='%23000' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z' fill='%23000' stroke='%23000' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 
 @media (prefers-reduced-motion: reduce) { html, * { scroll-behavior: auto !important; } }

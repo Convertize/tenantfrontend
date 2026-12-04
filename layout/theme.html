@@ -20,7 +20,7 @@
 <script src="{{ 'theme.js' | asset_url }}" defer></script>
 <style>:root{ {%- for key, default in colors %}--color-{{ key | replace('_', '-') }}:{{ s['color_' ~ key] or default }};{% endfor %}--font:{{ fonts.get(s.font, fonts.system) | safe }}}</style>
 </head>
-<body id="topo">
+<body id="topo"{% if customer.logged_in %} data-cvz-customer{% endif %}>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
 {% if s.announcement %}
 <p class="announcement">{% if s.announcement_link %}<a href="{{ s.announcement_link }}">{{ s.announcement }} <span aria-hidden="true">›</span></a>{% else %}{{ s.announcement }}{% endif %}</p>
@@ -30,7 +30,7 @@
     <a class="logo" href="{{ url_for('home') }}">
       {%- if s.logo %}<img src="{{ s.logo }}" alt="{{ store.name }}" width="{{ s.logo_width or 150 }}">{% else %}{{ store.name }}{% endif -%}
     </a>
-    <form class="search" action="/busca/" method="get" role="search">
+    <form class="search" action="/busca/" method="get" role="search" data-cvz-load="search" data-media="{{ '/' | image_url }}">
       <label class="sr" for="busca">Buscar produtos</label>
       <input id="busca" name="q" type="search" placeholder="O que você procura?" value="{{ query or '' }}" autocomplete="off">
       <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -40,7 +40,7 @@
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 18.5c1.3-2.2 3.2-3.2 5.5-3.2s4.2 1 5.5 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         <span>{{ ('Olá, ' ~ customer.first_name) if customer.logged_in and customer.first_name else ('Minha conta' if customer.logged_in else 'Entrar') }}</span>
       </a>
-      <a href="{{ url_for('cart') }}#/carrinho" class="cart">
+      <a href="{{ url_for('cart') }}#/carrinho" class="cart" data-cvz-load="minicart" data-cvz-media="(min-width: 768px)" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Z M8 9l4-6 4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <span>Carrinho</span>
         <b class="cart__count" data-cvz-cart-count{% if not cart.item_count %} hidden{% endif %}><span class="sr">itens no carrinho: </span>{{ cart.item_count or 0 }}</b>
@@ -50,7 +50,8 @@
   <div class="zone zone--nav">{% sections "nav", "convertize@nav-links" %}</div>
 </header>
 <div class="zone zone--top">{% sections "header" %}</div>
-<p class="sr" role="status" data-cvz-status></p>
+<div class="toast" role="status" data-cvz-status></div>
+<dialog id="mini-cart" class="drawer" aria-labelledby="mini-cart-title" data-cart-url="{{ url_for('cart') }}#/carrinho" data-checkout-url="{{ url_for('checkout') }}" data-recommendations></dialog>
 <main id="conteudo" class="main">
 {{ content_for_layout }}
 </main>

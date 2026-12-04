@@ -1,0 +1,2 @@
+{#- coração de favoritos do card ou do produto (por sku); sem login, leva para entrar. Ícone no CSS (.fav) -#}
+{% if card.sku_id %}<a class="fav" href="{{ url_for('account') if customer.logged_in else url_for('login') }}" data-cvz-wishlist="{{ card.sku_id }}" aria-label="Favoritar {{ card.name }}"></a>{% endif %}

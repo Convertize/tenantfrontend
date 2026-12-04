@@ -2,6 +2,7 @@
 <article class="card{% if not card.available %} card--out{% endif %}" data-cvz-item data-cvz-product="{{ card.id }}" data-cvz-sku="{{ card.sku_id or '' }}" data-cvz-name="{{ card.name }}" data-cvz-price="{{ card.price or '' }}" data-cvz-brand="{{ card.brand }}">
   <div class="card__media">
     <a href="{{ card.url }}" tabindex="-1" aria-hidden="true">{% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" decoding="async" width="240" height="240">{% endif %}</a>
+    {% include "snippets/wishlist.html" %}
     {% if card.available %}
     <form method="post" action="{{ card.url }}" data-cvz-buy>
       <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
