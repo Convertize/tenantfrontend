@@ -6,7 +6,7 @@ renderização: `src/convertize/themes/tests/test_base_theme.py` na branch `feat
 ## Rulings
 
 - Ruling: a branch `v2` remove os arquivos do tema v1 (o `master` continua com eles) — custo: o primeiro commit da `v2` é um delete grande.
-- Ruling: o repositório segue o layout do workspace: `templates/` = raiz do tema (`manifest.json`, `layout/`, `templates/`, `sections/`, `snippets/`) e `public/assets/style.css` (o `asset_url` serve de `public/<schema>/assets/`) — custo: difere do desenho D5, que mostra `assets/` na raiz; o CLI (sub4) mapeia.
+- Ruling (revisto 04/12, layout do sub4): a raiz do repositório é o tema (`manifest.json`, `layout/`, `pages/`, `sections/`, `snippets/`, `assets/`); o CLI mapeia para `templates/...` e `assets/` para `public/assets/` no servidor — custo: nenhum (antes era `templates/templates/`).
 - Ruling: busca por formulário GET em `/busca/?q=` (o `url_for('search')` exige um termo) — custo: caminho fixo em pt-BR no tema.
 - Ruling: sem menu de categorias no topo (o contrato não tem objeto de categorias); o topo tem a zona `header` — custo: o menu sai por section (HTML livre ou grade) até o contrato ganhar `menu`.
 - Ruling: sections nativas autocontidas (a prateleira tem o próprio card e CSS com `var(--x, padrão)`), sem depender de `snippets/` do tema — custo: markup do card repetido entre `snippets/product-card.html` e a prateleira.
@@ -16,7 +16,7 @@ renderização: `src/convertize/themes/tests/test_base_theme.py` na branch `feat
 - Ruling: o JS do banner rotativo lê `data-autoplay`/`data-interval` escritos pelo template (valores já com padrão), não o `data-settings` cru — custo: nenhum.
 - Ruling: produto adiciona ao carrinho com POST `add_cart` + `quantity` + CSRF na URL do produto; variações viram links para `/<slug>/p/<sku>/` — custo: produto com opções de grade (`option_*`) ou kit não adiciona por este formulário (o contrato não expõe opções; fica para o contrato/sub6).
 - Ruling: página do seller mostra o nome e a zona `seller` (o contrato não traz produtos do seller) — custo: lista de produtos do seller depende de section.
-- Ruling: um único `templates/error.html` para 404/403/500 (ordem de busca `<status>` → `error`) — custo: nenhum.
+- Ruling: um único `pages/error.html` para 404/403/500 (ordem de busca `<status>` → `error`) — custo: nenhum.
 - Ruling: banner com largura/altura opcionais nos settings — custo: sem preencher, a imagem pode deslocar o layout ao carregar.
 - Ruling: o teste do tema na v4.9 pula sem `THEME_V2_ROOT` (o tema mora em outro repositório) — custo: não roda no CI sem o checkout do tema.
 
@@ -25,14 +25,14 @@ renderização: `src/convertize/themes/tests/test_base_theme.py` na branch `feat
 | Arquivo | Zonas |
 |---|---|
 | `layout/theme.html` | `nav` (barra de atalhos), `header` (abaixo do topo), `footer` (bloco de cor, uma section por coluna), `footer-bottom` (pagamentos e selos) |
-| `templates/index.html` | `home` |
-| `templates/collection.html` (busca, categoria, marca, coleção) | `collection-top` (banner, HTML, grade) |
-| `templates/product.html` | `product-bottom` (prateleira, HTML, banner) |
-| `templates/page.html` | `page-bottom` |
-| `templates/seller.html` | `seller` |
-| `templates/error.html` (404, 403, 500) | — |
+| `pages/index.html` | `home` |
+| `pages/collection.html` (busca, categoria, marca, coleção) | `collection-top` (banner, HTML, grade) |
+| `pages/product.html` | `product-bottom` (prateleira, HTML, banner) |
+| `pages/page.html` | `page-bottom` |
+| `pages/seller.html` | `seller` |
+| `pages/error.html` (404, 403, 500) | — |
 
-Sections nativas (`templates/sections/`): `convertize@banner`, `convertize@banner-carousel`,
+Sections nativas (`sections/`): `convertize@banner`, `convertize@banner-carousel`,
 `convertize@html`, `convertize@product-shelf`, `convertize@category-grid`, `convertize@nav-links`,
 `convertize@benefits`, `convertize@promo-grid`, `convertize@brand-strip`, `convertize@app-download`.
 
@@ -40,7 +40,7 @@ Sections nativas (`templates/sections/`): `convertize@banner`, `convertize@banne
 
 ```
 cd ~/Projects/convertize-tema-sub5
-THEME_V2_ROOT=~/Projects/tenantfrontend-v2/templates CONVERTIZE_CONF=$HOME/.convertize49 \
+THEME_V2_ROOT=~/Projects/tenantfrontend-v2 CONVERTIZE_CONF=$HOME/.convertize49 \
   ~/Projects/convertize-fase3/.venv/bin/python -m pytest -q -p no:cacheprovider \
   src/convertize/themes/tests/test_base_theme.py
 ```
@@ -84,3 +84,8 @@ contador de "oferta relâmpago"; selo "Leve 2, pague menos" e preço por unidade
 venda sob prescrição e ficha técnica (princípio ativo, registro MS); bloco da marca e tamanho do
 texto na descrição; carrinho com valor no topo (o contrato só traz `item_count`); redes sociais
 com ícones; páginas "Institucional" (LP com etapas e FAQ) montam-se com sections no CMS.
+
+## Reorganização e mosaico (04/12)
+
+- Ruling: o `convertize@promo-grid` usa `object-fit: contain` (desktop: célula com altura fixa; celular: proporção natural, no máximo 240px) em vez de `cover`, e o rótulo da imagem informa o tamanho de cada posição — custo: se a proporção da arte for diferente da célula, sobra uma faixa com a cor `--color-surface`, mas o texto da arte nunca é cortado.
+- Ruling: `.card` e `.cz-shelf__item` ganham `position: relative` (o rótulo `.sr` do preço vazava para fora das prateleiras com rolagem e alargava a página no celular) — custo: nenhum.

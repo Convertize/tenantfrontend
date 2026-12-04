@@ -54,7 +54,7 @@
 }
 @media (min-width: 1000px) { .cz-shelf--grid .cz-shelf__list { grid-template-columns: repeat(6, 1fr); } }
 @media (min-width: 720px) and (max-width: 999px) { .cz-shelf__list { grid-auto-columns: calc((100% - 36px) / 4); } }
-.cz-shelf__item { scroll-snap-align: start; display: flex; flex-direction: column; gap: 4px; padding: 10px; background: var(--color-surface, #fff); border: 1px solid var(--color-border, #dde3e6); border-radius: var(--radius, 10px); }
+.cz-shelf__item { position: relative; scroll-snap-align: start; display: flex; flex-direction: column; gap: 4px; padding: 10px; background: var(--color-surface, #fff); border: 1px solid var(--color-border, #dde3e6); border-radius: var(--radius, 10px); }
 .cz-shelf__media { position: relative; aspect-ratio: 1; margin-bottom: 6px; }
 .cz-shelf__media > a { display: grid; place-items: center; height: 100%; }
 .cz-shelf__media img { max-width: 100%; max-height: 100%; height: auto; object-fit: contain; }

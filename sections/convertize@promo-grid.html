@@ -13,19 +13,21 @@
 {% stylesheet %}
 .cz-promo { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
 .cz-promo__title { font-size: 1.25rem; margin: 0 0 12px; }
-.cz-promo__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
-.cz-promo__grid li, .cz-promo__grid a { display: block; height: 100%; }
-.cz-promo__grid img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius, 10px); }
-.cz-promo__grid--mosaic li { height: 150px; }
+.cz-promo__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cz-promo__grid a { display: block; height: 100%; }
+/* contain: o texto do banner nunca é cortado; o que sobrar fica no fundo do cartão */
+.cz-promo__grid img { display: block; width: 100%; height: auto; border-radius: var(--radius, 10px); }
 .cz-promo__grid--mosaic li:nth-child(3n+1) { grid-column: 1 / -1; }
-.cz-promo__grid--tiles img { aspect-ratio: 5 / 6; }
+.cz-promo__grid--mosaic img { max-height: 240px; object-fit: contain; background: var(--color-surface, #fff); }
+.cz-promo__grid--tiles img { aspect-ratio: 5 / 6; object-fit: contain; background: var(--color-surface, #fff); }
 .cz-promo__grid--tiles { grid-auto-flow: column; grid-auto-columns: 40%; grid-template-columns: none; overflow-x: auto; }
 @media (min-width: 900px) {
-  .cz-promo__grid--mosaic { grid-template-columns: 1fr 1.6fr 2.7fr; grid-template-rows: 150px 150px; }
-  .cz-promo__grid--mosaic li { height: auto; }
+  .cz-promo__grid--mosaic { grid-template-columns: 1fr 1.6fr 2.7fr; grid-template-rows: repeat(2, clamp(110px, 12.5vw, 150px)); }
   .cz-promo__grid--mosaic li:nth-child(3n+1) { grid-column: auto; }
   .cz-promo__grid--mosaic li:first-child { grid-row: 1 / 3; }
   .cz-promo__grid--mosaic li:nth-child(4) { grid-column: 3; grid-row: 1 / 3; }
+  .cz-promo__grid--mosaic li { min-height: 0; border-radius: var(--radius, 10px); background: var(--color-surface, #fff); }
+  .cz-promo__grid--mosaic img { height: 100%; max-height: none; }
   .cz-promo__grid--tiles { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); overflow: visible; }
 }
 {% endstylesheet %}
@@ -51,7 +53,7 @@
       "type": "banner",
       "name": "Banner",
       "settings": [
-        {"id": "image", "type": "image", "label": "Imagem"},
+        {"id": "image", "type": "image", "label": "Imagem (mosaico: 1º 430×620, 2º e 3º 690×300, 4º 1160×620; peças: 500×600)"},
         {"id": "link", "type": "url", "label": "Link"},
         {"id": "alt", "type": "text", "label": "Texto alternativo (o que a imagem mostra)"}
       ]
