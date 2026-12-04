@@ -1,0 +1,43 @@
+<div class="wrap listing">
+  <header class="listing__head">
+    <h1>{% if collection.kind == "search" %}Busca por “{{ query }}”{% else %}{{ collection.title }}{% endif %}</h1>
+    <p class="listing__count">{{ results.total }} {{ "produto" if results.total == 1 else "produtos" }}</p>
+    {% if collection.description %}<div class="rich">{{ collection.description }}</div>{% endif %}
+  </header>
+  <div class="zone">{% sections "collection-top", "convertize@banner", "convertize@html", "convertize@category-grid" %}</div>
+  <div class="listing__body">
+    {% if facets %}
+    <details class="facets" open>
+      <summary>Filtrar</summary>
+      {% for facet in facets %}
+      <fieldset class="facet">
+        <legend>{{ facet.name }}</legend>
+        <ul>
+          {% for v in facet["values"] %}
+          <li><a href="{{ v.url }}"{% if v.active %} aria-current="true"{% endif %}>{{ v.label }} <small>{{ v.count }}</small></a></li>
+          {% endfor %}
+        </ul>
+      </fieldset>
+      {% endfor %}
+    </details>
+    {% endif %}
+    <div class="listing__results">
+      {% if sort_options %}
+      <nav class="sort" aria-label="Ordenar">
+        {% for o in sort_options %}<a href="{{ o.url }}"{% if o.active %} aria-current="true"{% endif %}>{{ o.label }}</a>{% endfor %}
+      </nav>
+      {% endif %}
+      {% if results["items"] %}
+      <div class="grid">
+        {% for card in results["items"] %}{% include "snippets/product-card.html" %}{% endfor %}
+      </div>
+      {% include "snippets/pagination.html" %}
+      {% else %}
+      <div class="empty">
+        <p>Nenhum produto encontrado{% if query %} para “{{ query }}”{% endif %}.</p>
+        <p>Confira a grafia ou busque pelo nome do princípio ativo ou da marca.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

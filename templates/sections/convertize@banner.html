@@ -1,0 +1,30 @@
+{%- set st = section.settings -%}
+{% if st.image %}
+<div class="cz-banner">
+  {% if st.link %}<a href="{{ st.link }}">{% endif %}
+  <picture>
+    {% if st.image_mobile %}<source media="(max-width: 640px)" srcset="{{ st.image_mobile }}">{% endif %}
+    <img src="{{ st.image }}" alt="{{ st.alt }}"{% if st.width and st.height %} width="{{ st.width }}" height="{{ st.height }}"{% endif %}>
+  </picture>
+  {% if st.link %}</a>{% endif %}
+</div>
+{% endif %}
+
+{% stylesheet %}
+.cz-banner { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-banner img { display: block; width: 100%; height: auto; border-radius: var(--radius, 12px); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Banner",
+  "settings": [
+    {"id": "image", "type": "image", "label": "Imagem"},
+    {"id": "image_mobile", "type": "image", "label": "Imagem no celular (opcional)"},
+    {"id": "link", "type": "url", "label": "Link"},
+    {"id": "alt", "type": "text", "label": "Texto alternativo (o que a imagem mostra)"},
+    {"id": "width", "type": "number", "label": "Largura da imagem (px)", "min": 1, "max": 4000},
+    {"id": "height", "type": "number", "label": "Altura da imagem (px)", "min": 1, "max": 4000}
+  ]
+}
+{% endschema %}

@@ -1,0 +1,7 @@
+{% if results.pages > 1 %}
+<nav class="pager" aria-label="Páginas">
+  {% if results.prev_url %}<a rel="prev" href="{{ results.prev_url }}">Anterior</a>{% endif %}
+  <span>Página {{ results.page }} de {{ results.pages }}</span>
+  {% if results.next_url %}<a rel="next" href="{{ results.next_url }}">Próxima</a>{% endif %}
+</nav>
+{% endif %}

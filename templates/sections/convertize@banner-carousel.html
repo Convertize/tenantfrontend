@@ -1,0 +1,88 @@
+{%- set st = section.settings -%}
+{% if section.blocks %}
+<div class="cz-carousel" data-autoplay="{{ 'true' if st.autoplay else 'false' }}" data-interval="{{ st.interval or 5 }}">
+  {% if st.title %}<h2 class="cz-carousel__title">{{ st.title }}</h2>{% endif %}
+  <div class="cz-carousel__track" tabindex="0" aria-roledescription="carrossel" aria-label="{{ st.title or 'Destaques' }}">
+    {% for b in section.blocks %}{% set sl = b.settings %}{% if sl.image %}
+    <div class="cz-carousel__slide" aria-roledescription="slide" aria-label="{{ loop.index }} de {{ loop.length }}">
+      {% if sl.link %}<a href="{{ sl.link }}">{% endif %}
+      <picture>
+        {% if sl.image_mobile %}<source media="(max-width: 640px)" srcset="{{ sl.image_mobile }}">{% endif %}
+        <img src="{{ sl.image }}" alt="{{ sl.alt }}"{% if not loop.first %} loading="lazy"{% endif %}>
+      </picture>
+      {% if sl.link %}</a>{% endif %}
+    </div>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="cz-carousel__dots" hidden></div>
+</div>
+{% endif %}
+
+{% stylesheet %}
+.cz-carousel { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-carousel__title { font-size: 1.25rem; margin: 0 0 .75rem; }
+.cz-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius, 12px); scroll-behavior: smooth; }
+.cz-carousel__track::-webkit-scrollbar { display: none; }
+.cz-carousel__slide { flex: 0 0 100%; scroll-snap-align: start; }
+.cz-carousel__slide img { display: block; width: 100%; height: auto; }
+.cz-carousel__dots { display: flex; justify-content: center; gap: 8px; padding: 10px 0 0; }
+.cz-carousel__dots button { width: 28px; height: 6px; padding: 0; border: 0; border-radius: 3px; background: #c9d3d1; cursor: pointer; }
+.cz-carousel__dots button[aria-current="true"] { background: var(--c-primary, #0d6b57); }
+@media (prefers-reduced-motion: reduce) { .cz-carousel__track { scroll-behavior: auto; } }
+{% endstylesheet %}
+
+{% javascript %}
+var box = section.querySelector('.cz-carousel');
+if (!box) return;
+var track = box.querySelector('.cz-carousel__track');
+var slides = track.children;
+if (slides.length < 2) return;
+var dots = box.querySelector('.cz-carousel__dots');
+var current = 0;
+var go = function (i) { current = (i + slides.length) % slides.length; track.scrollTo({ left: slides[current].offsetLeft - track.offsetLeft }); };
+for (var i = 0; i < slides.length; i++) {
+  var b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Ir para o slide ' + (i + 1));
+  b.addEventListener('click', go.bind(null, i));
+  dots.appendChild(b);
+}
+dots.hidden = false;
+var mark = function () {
+  current = Math.round(track.scrollLeft / track.clientWidth);
+  for (var j = 0; j < dots.children.length; j++) dots.children[j].setAttribute('aria-current', j === current ? 'true' : 'false');
+};
+track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+mark();
+var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (box.dataset.autoplay === 'true' && !still) {
+  var paused = false;
+  ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { box.addEventListener(e, function () { paused = true; }, { passive: true }); });
+  ['mouseleave', 'focusout'].forEach(function (e) { box.addEventListener(e, function () { paused = false; }); });
+  setInterval(function () { if (!paused && !document.hidden) go(current + 1); }, Math.max(3, +box.dataset.interval || 5) * 1000);
+}
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Banner rotativo",
+  "settings": [
+    {"id": "title", "type": "text", "label": "Título (opcional)"},
+    {"id": "autoplay", "type": "checkbox", "label": "Passar sozinho", "default": true},
+    {"id": "interval", "type": "number", "label": "Segundos por slide", "min": 3, "max": 15, "default": 5}
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {"id": "image", "type": "image", "label": "Imagem"},
+        {"id": "image_mobile", "type": "image", "label": "Imagem no celular (opcional)"},
+        {"id": "link", "type": "url", "label": "Link"},
+        {"id": "alt", "type": "text", "label": "Texto alternativo (o que a imagem mostra)"}
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

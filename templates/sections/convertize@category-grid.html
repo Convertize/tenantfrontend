@@ -1,0 +1,63 @@
+{%- set st = section.settings -%}
+{% if section.blocks %}
+<div class="cz-areas cz-areas--{{ st.columns or '4' }}">
+  {% if st.title %}<h2 class="cz-areas__title">{{ st.title }}</h2>{% endif %}
+  <ul class="cz-areas__list">
+    {% for b in section.blocks %}{% set it = b.settings %}
+    <li>
+      <a class="cz-areas__item" href="{{ it.link or '#' }}">
+        {% if it.image %}<img src="{{ it.image }}" alt="" loading="lazy">{% endif %}
+        {% if it.title %}<span>{{ it.title }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% stylesheet %}
+.cz-areas { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-areas__title { font-size: 1.25rem; margin: 0 0 .75rem; }
+.cz-areas__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) {
+  .cz-areas--3 .cz-areas__list { grid-template-columns: repeat(3, 1fr); }
+  .cz-areas--4 .cz-areas__list { grid-template-columns: repeat(4, 1fr); }
+  .cz-areas--6 .cz-areas__list { grid-template-columns: repeat(6, 1fr); }
+}
+.cz-areas__item { display: flex; flex-direction: column; gap: 8px; height: 100%; color: inherit; text-decoration: none; font-weight: 600; }
+.cz-areas__item img { display: block; width: 100%; height: auto; border-radius: var(--radius, 12px); }
+.cz-areas__item span { padding: 0 2px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Grade de categorias",
+  "settings": [
+    {"id": "title", "type": "text", "label": "Título (opcional)"},
+    {
+      "id": "columns",
+      "type": "select",
+      "label": "Colunas no computador (no celular são 2)",
+      "default": "4",
+      "options": [
+        {"value": "2", "label": "2"},
+        {"value": "3", "label": "3"},
+        {"value": "4", "label": "4"},
+        {"value": "6", "label": "6"}
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Área",
+      "settings": [
+        {"id": "image", "type": "image", "label": "Imagem"},
+        {"id": "title", "type": "text", "label": "Nome"},
+        {"id": "link", "type": "url", "label": "Link (categoria, marca, busca...)"}
+      ]
+    }
+  ],
+  "max_blocks": 24
+}
+{% endschema %}

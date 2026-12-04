@@ -1,0 +1,21 @@
+{%- set st = section.settings -%}
+<div class="cz-html">
+  {% if st.title %}<h2 class="cz-html__title">{{ st.title }}</h2>{% endif %}
+  {{ st.html }}
+</div>
+
+{% stylesheet %}
+.cz-html { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-html__title { font-size: 1.25rem; margin: 0 0 .75rem; }
+.cz-html img { max-width: 100%; height: auto; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "HTML livre",
+  "settings": [
+    {"id": "title", "type": "text", "label": "Título (opcional)"},
+    {"id": "html", "type": "richtext", "label": "Conteúdo"}
+  ]
+}
+{% endschema %}

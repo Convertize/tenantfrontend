@@ -1,0 +1,33 @@
+{
+  "engine": "convertizev2",
+  "name": "Tema base",
+  "vendor": "convertize",
+  "sections": {
+    "convertize@banner": "v1",
+    "convertize@banner-carousel": "v1",
+    "convertize@html": "v1",
+    "convertize@product-shelf": "v1",
+    "convertize@category-grid": "v1"
+  },
+  "disabled": [],
+  "settings": [
+    {"id": "logo", "type": "image", "label": "Logo (sem logo, aparece o nome da loja)"},
+    {"id": "logo_width", "type": "number", "label": "Largura do logo (px)", "min": 60, "max": 320, "default": 140},
+    {"id": "color_primary", "type": "color", "label": "Cor principal (botões, links, cabeçalho)", "default": "#0d6b57"},
+    {"id": "color_offer", "type": "color", "label": "Cor das ofertas (desconto)", "default": "#e0482b"},
+    {"id": "color_text", "type": "color", "label": "Cor do texto", "default": "#1b2b2e"},
+    {
+      "id": "font",
+      "type": "select",
+      "label": "Fonte",
+      "default": "humanist",
+      "options": [
+        {"value": "humanist", "label": "Humanista (padrão)"},
+        {"value": "system", "label": "Do sistema"},
+        {"value": "rounded", "label": "Arredondada"},
+        {"value": "serif", "label": "Serifada"}
+      ]
+    },
+    {"id": "announcement", "type": "text", "label": "Faixa de aviso no topo (vazio = sem faixa)"}
+  ]
+}

@@ -1,0 +1,77 @@
+{%- set st = section.settings -%}
+{%- set listing = st.collection or st.category or st.brand -%}
+{%- set items = st.products or (listing.products if listing else []) -%}
+{% if items %}
+<div class="cz-shelf{% if st.layout == 'grid' %} cz-shelf--grid{% endif %}">
+  <div class="cz-shelf__head">
+    <div>
+      {% if st.title %}<h2 class="cz-shelf__title">{{ st.title }}</h2>{% endif %}
+      {% if st.subtitle %}<p class="cz-shelf__sub">{{ st.subtitle }}</p>{% endif %}
+    </div>
+    {% if listing and listing.url and not st.products %}<a class="cz-shelf__all" href="{{ listing.url }}">Ver todos</a>{% endif %}
+  </div>
+  <ul class="cz-shelf__list">
+    {% for p in items %}
+    <li class="cz-shelf__item">
+      <a class="cz-shelf__link" href="{{ p.url }}">
+        <span class="cz-shelf__media">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</span>
+        <span class="cz-shelf__name">{{ p.name }}</span>
+      </a>
+      <p class="cz-shelf__price">
+        {%- if p.list_price and p.price %}<span class="cz-capsule"><span>-{{ ((1 - p.price / p.list_price) * 100) | round | int }}%</span><s>{{ p.list_price | money }}</s></span>{% endif -%}
+        <b>{{ p.price | money }}</b>
+      </p>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% stylesheet %}
+.cz-shelf { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-shelf__head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: .75rem; }
+.cz-shelf__title { font-size: 1.25rem; margin: 0; }
+.cz-shelf__sub { margin: .15rem 0 0; color: #5b6b6e; }
+.cz-shelf__all { white-space: nowrap; font-weight: 600; }
+.cz-shelf__list { list-style: none; margin: 0; padding: 0 0 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(152px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+.cz-shelf--grid .cz-shelf__list { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); overflow: visible; }
+@media (min-width: 720px) {
+  .cz-shelf__list { grid-auto-columns: calc((100% - 48px) / 5); }
+  .cz-shelf--grid .cz-shelf__list { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1000px) { .cz-shelf--grid .cz-shelf__list { grid-template-columns: repeat(5, 1fr); } }
+.cz-shelf__item { scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: #fff; border: 1px solid #dde5e3; border-radius: var(--radius, 12px); }
+.cz-shelf__link { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+.cz-shelf__media { aspect-ratio: 1; display: grid; place-items: center; }
+.cz-shelf__media img { max-width: 100%; height: auto; object-fit: contain; }
+.cz-shelf__name { font-size: .9rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cz-shelf__price { margin: auto 0 0; display: flex; flex-direction: column; gap: 4px; font-variant-numeric: tabular-nums; }
+.cz-shelf__price b { font-size: 1.1rem; }
+.cz-capsule { align-self: start; display: inline-flex; border-radius: 999px; overflow: hidden; font-size: .75rem; border: 1px solid var(--c-offer, #e0482b); }
+.cz-capsule span { background: var(--c-offer, #e0482b); color: #fff; font-weight: 700; padding: 1px 7px 1px 8px; }
+.cz-capsule s { padding: 1px 8px 1px 6px; color: #5b6b6e; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Prateleira de produtos",
+  "settings": [
+    {"id": "title", "type": "text", "label": "Título"},
+    {"id": "subtitle", "type": "text", "label": "Subtítulo (opcional)"},
+    {"id": "products", "type": "product_list", "label": "Produtos escolhidos (se vazio, usa a coleção, categoria ou marca)", "limit": 20},
+    {"id": "collection", "type": "collection", "label": "Coleção", "limit": 20},
+    {"id": "category", "type": "category", "label": "Categoria", "limit": 20},
+    {"id": "brand", "type": "brand", "label": "Marca", "limit": 20},
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Formato",
+      "default": "scroll",
+      "options": [
+        {"value": "scroll", "label": "Uma linha, arrasta para o lado"},
+        {"value": "grid", "label": "Grade"}
+      ]
+    }
+  ]
+}
+{% endschema %}

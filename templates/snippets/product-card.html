@@ -1,0 +1,10 @@
+{#- card: id, name, url, brand, image, price, list_price, available -#}
+<article class="card{% if not card.available %} card--out{% endif %}">
+  <a class="card__link" href="{{ card.url }}">
+    <span class="card__media">{% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</span>
+    {% if card.brand %}<span class="card__brand">{{ card.brand }}</span>{% endif %}
+    <span class="card__name">{{ card.name }}</span>
+  </a>
+  {% include "snippets/price.html" %}
+  {% if not card.available %}<p class="card__out">Indisponível</p>{% endif %}
+</article>
