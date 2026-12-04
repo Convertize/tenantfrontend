@@ -12,7 +12,7 @@
       </ul>
       {% endif %}
       <div class="gallery__main" tabindex="0" aria-label="Fotos do produto">
-        {% for url in product.images %}{% set ss = url | image_srcset('small', 'medium', 'big', 'large') %}<img id="foto-{{ loop.index }}" src="{{ url | image_url('medium') }}"{% if ss %} srcset="{{ ss }}" sizes="(min-width: 720px) 45vw, 100vw"{% endif %} alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
+        {% for url in product.images %}{% set ss = url | image_srcset('medium', 'big') %}<img id="foto-{{ loop.index }}" src="{{ url | image_url('medium') }}"{% if ss %} srcset="{{ ss }}" sizes="(min-width: 720px) 45vw, 100vw"{% endif %} alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
       </div>
     </div>
     <div class="info">
