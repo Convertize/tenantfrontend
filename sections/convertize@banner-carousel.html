@@ -8,7 +8,7 @@
       {% if sl.link %}<a href="{{ sl.link }}" data-cvz-event="banner_click" data-cvz-label="{{ sl.alt }}">{% endif %}
       <picture>
         {% if sl.image_mobile %}<source media="(max-width: 640px)" srcset="{{ sl.image_mobile }}">{% endif %}
-        <img src="{{ sl.image }}" alt="{{ sl.alt }}"{% if not loop.first %} loading="lazy"{% endif %}>
+        <img src="{{ sl.image }}" alt="{{ sl.alt }}"{% if sl.width and sl.height %} width="{{ sl.width }}" height="{{ sl.height }}"{% endif %}{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
       </picture>
       {% if sl.link %}</a>{% endif %}
     </div>
@@ -92,7 +92,9 @@ if (box.dataset.autoplay === 'true' && !still) {
         {"id": "image", "type": "image", "label": "Imagem"},
         {"id": "image_mobile", "type": "image", "label": "Imagem no celular (opcional)"},
         {"id": "link", "type": "url", "label": "Link"},
-        {"id": "alt", "type": "text", "label": "Texto alternativo (o que a imagem mostra)"}
+        {"id": "alt", "type": "text", "label": "Texto alternativo (o que a imagem mostra)"},
+        {"id": "width", "type": "number", "label": "Largura da imagem (px)", "min": 1, "max": 4000},
+        {"id": "height", "type": "number", "label": "Altura da imagem (px)", "min": 1, "max": 4000}
       ]
     }
   ],

@@ -4,7 +4,7 @@
   {% if st.link %}<a href="{{ st.link }}" data-cvz-event="banner_click" data-cvz-label="{{ st.alt }}">{% endif %}
   <picture>
     {% if st.image_mobile %}<source media="(max-width: 640px)" srcset="{{ st.image_mobile }}">{% endif %}
-    <img src="{{ st.image }}" alt="{{ st.alt }}"{% if st.width and st.height %} width="{{ st.width }}" height="{{ st.height }}"{% endif %}>
+    <img src="{{ st.image }}" alt="{{ st.alt }}"{% if st.width and st.height %} width="{{ st.width }}" height="{{ st.height }}"{% endif %}{% if st.priority %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
   </picture>
   {% if st.link %}</a>{% endif %}
 </div>
@@ -24,7 +24,8 @@
     {"id": "link", "type": "url", "label": "Link"},
     {"id": "alt", "type": "text", "label": "Texto alternativo (o que a imagem mostra)"},
     {"id": "width", "type": "number", "label": "Largura da imagem (px)", "min": 1, "max": 4000},
-    {"id": "height", "type": "number", "label": "Altura da imagem (px)", "min": 1, "max": 4000}
+    {"id": "height", "type": "number", "label": "Altura da imagem (px)", "min": 1, "max": 4000},
+    {"id": "priority", "type": "checkbox", "label": "No topo da página (a imagem carrega primeiro)"}
   ]
 }
 {% endschema %}

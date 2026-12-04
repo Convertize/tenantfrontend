@@ -8,11 +8,11 @@
     <div class="gallery">
       {% if product.images | length > 1 %}
       <ul class="gallery__thumbs" aria-label="Fotos">
-        {% for url in product.images %}<li><a href="#foto-{{ loop.index }}"><img src="{{ url }}" alt="Foto {{ loop.index }}" width="64" height="64" loading="lazy"></a></li>{% endfor %}
+        {% for url in product.images %}<li><a href="#foto-{{ loop.index }}"><img src="{{ url }}" alt="Foto {{ loop.index }}" width="64" height="64" loading="lazy" decoding="async"></a></li>{% endfor %}
       </ul>
       {% endif %}
       <div class="gallery__main" tabindex="0" aria-label="Fotos do produto">
-        {% for url in product.images %}<img id="foto-{{ loop.index }}" src="{{ url }}" alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if not loop.first %} loading="lazy"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
+        {% for url in product.images %}<img id="foto-{{ loop.index }}" src="{{ url }}" alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
       </div>
     </div>
     <div class="info">

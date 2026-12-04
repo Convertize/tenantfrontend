@@ -5,9 +5,9 @@
       <h2>{{ st.title or "Baixe o app" }}</h2>
       {% if st.text %}<p>{{ st.text }}</p>{% endif %}
     </div>
-    {% if st.image %}<img class="cz-app__img" src="{{ st.image }}" alt="" loading="lazy">{% endif %}
+    {% if st.image %}<img class="cz-app__img" src="{{ st.image }}" alt="" loading="lazy" decoding="async">{% endif %}
     <div class="cz-app__get">
-      {% if st.qr_image %}<img class="cz-app__qr" src="{{ st.qr_image }}" alt="QR Code para baixar o aplicativo" width="96" height="96" loading="lazy">{% endif %}
+      {% if st.qr_image %}<img class="cz-app__qr" src="{{ st.qr_image }}" alt="QR Code para baixar o aplicativo" width="96" height="96" loading="lazy" decoding="async">{% endif %}
       <div class="cz-app__stores">
         {% if st.app_store %}<a href="{{ st.app_store }}">Baixar na App Store</a>{% endif %}
         {% if st.google_play %}<a href="{{ st.google_play }}">Disponível no Google Play</a>{% endif %}

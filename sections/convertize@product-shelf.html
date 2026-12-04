@@ -14,7 +14,7 @@
     {% for p in items %}
     <li class="cz-shelf__item" data-cvz-item='{{ {"product": p.id, "sku": p.sku_id or none, "name": p.name, "price": p.price, "brand": p.brand} | tojson }}'>
       <div class="cz-shelf__media">
-        <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</a>
+        <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" decoding="async" width="240" height="240">{% endif %}</a>
         {% if p.available %}
         <form method="post" action="{{ p.url }}" data-cvz-buy>
           <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">

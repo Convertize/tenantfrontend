@@ -1,7 +1,7 @@
 {#- card: id, sku_id, name, url, brand, image, price, list_price, available -#}
 <article class="card{% if not card.available %} card--out{% endif %}" data-cvz-item='{{ {"product": card.id, "sku": card.sku_id or none, "name": card.name, "price": card.price, "brand": card.brand} | tojson }}'>
   <div class="card__media">
-    <a href="{{ card.url }}" tabindex="-1" aria-hidden="true">{% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</a>
+    <a href="{{ card.url }}" tabindex="-1" aria-hidden="true">{% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" decoding="async" width="240" height="240">{% endif %}</a>
     {% if card.available %}
     <form method="post" action="{{ card.url }}" data-cvz-buy>
       <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
