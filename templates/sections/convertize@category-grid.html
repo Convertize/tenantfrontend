@@ -1,13 +1,13 @@
 {%- set st = section.settings -%}
 {% if section.blocks %}
-<div class="cz-areas cz-areas--{{ st.columns or '4' }}">
+<div class="cz-areas cz-areas--{{ st.columns or '8' }} cz-areas--{{ st.style or 'cards' }}">
   {% if st.title %}<h2 class="cz-areas__title">{{ st.title }}</h2>{% endif %}
   <ul class="cz-areas__list">
     {% for b in section.blocks %}{% set it = b.settings %}
     <li>
       <a class="cz-areas__item" href="{{ it.link or '#' }}">
-        {% if it.image %}<img src="{{ it.image }}" alt="" loading="lazy">{% endif %}
-        {% if it.title %}<span>{{ it.title }}</span>{% endif %}
+        <span class="cz-areas__img">{% if it.image %}<img src="{{ it.image }}" alt="" loading="lazy" width="160" height="160">{% endif %}</span>
+        {% if it.title %}<span class="cz-areas__name">{{ it.title }}</span>{% endif %}
       </a>
     </li>
     {% endfor %}
@@ -17,16 +17,22 @@
 
 {% stylesheet %}
 .cz-areas { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
-.cz-areas__title { font-size: 1.25rem; margin: 0 0 .75rem; }
-.cz-areas__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+.cz-areas__title { font-size: 1.25rem; margin: 0 0 12px; }
+.cz-areas__list { list-style: none; margin: 0; padding: 0 0 4px; display: grid; gap: 12px; grid-auto-flow: column; grid-auto-columns: 30%; overflow-x: auto; scroll-snap-type: x proximity; }
+.cz-areas--circles .cz-areas__list { grid-auto-columns: 24%; }
 @media (min-width: 720px) {
-  .cz-areas--3 .cz-areas__list { grid-template-columns: repeat(3, 1fr); }
-  .cz-areas--4 .cz-areas__list { grid-template-columns: repeat(4, 1fr); }
-  .cz-areas--6 .cz-areas__list { grid-template-columns: repeat(6, 1fr); }
+  .cz-areas__list { grid-auto-flow: row; overflow: visible; grid-template-columns: repeat(var(--cz-cols, 8), 1fr); }
+  .cz-areas--4 { --cz-cols: 4; } .cz-areas--6 { --cz-cols: 6; } .cz-areas--8 { --cz-cols: 8; } .cz-areas--10 { --cz-cols: 10; }
 }
-.cz-areas__item { display: flex; flex-direction: column; gap: 8px; height: 100%; color: inherit; text-decoration: none; font-weight: 600; }
-.cz-areas__item img { display: block; width: 100%; height: auto; border-radius: var(--radius, 12px); }
-.cz-areas__item span { padding: 0 2px; }
+.cz-areas__item { scroll-snap-align: start; display: flex; flex-direction: column; height: 100%; color: var(--color-text, #1c2830); text-decoration: none; font-size: .875rem; font-weight: 600; }
+.cz-areas__img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--color-bg, #f4f6f7); }
+.cz-areas__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cz-areas--cards .cz-areas__item { background: var(--color-surface, #fff); border: 1px solid var(--color-border, #dde3e6); border-radius: var(--radius, 10px); overflow: hidden; }
+.cz-areas--cards .cz-areas__name { display: flex; justify-content: space-between; gap: 6px; padding: 8px 10px 10px; line-height: 1.25; }
+.cz-areas--cards .cz-areas__name::after { content: "›"; color: var(--color-muted, #5b6770); }
+.cz-areas--circles .cz-areas__item { align-items: center; text-align: center; gap: 8px; font-weight: 500; }
+.cz-areas--circles .cz-areas__img { width: 100%; border-radius: 50%; border: 1px solid var(--color-border, #dde3e6); background: var(--color-surface, #fff); }
+.cz-areas--circles .cz-areas__img img { object-fit: contain; padding: 14%; }
 {% endstylesheet %}
 
 {% schema %}
@@ -35,22 +41,32 @@
   "settings": [
     {"id": "title", "type": "text", "label": "Título (opcional)"},
     {
+      "id": "style",
+      "type": "select",
+      "label": "Formato",
+      "default": "cards",
+      "options": [
+        {"value": "cards", "label": "Cartões com foto"},
+        {"value": "circles", "label": "Círculos"}
+      ]
+    },
+    {
       "id": "columns",
       "type": "select",
-      "label": "Colunas no computador (no celular são 2)",
-      "default": "4",
+      "label": "Itens por linha no computador (no celular, arrasta para o lado)",
+      "default": "8",
       "options": [
-        {"value": "2", "label": "2"},
-        {"value": "3", "label": "3"},
         {"value": "4", "label": "4"},
-        {"value": "6", "label": "6"}
+        {"value": "6", "label": "6"},
+        {"value": "8", "label": "8"},
+        {"value": "10", "label": "10"}
       ]
     }
   ],
   "blocks": [
     {
       "type": "item",
-      "name": "Área",
+      "name": "Categoria",
       "settings": [
         {"id": "image", "type": "image", "label": "Imagem"},
         {"id": "title", "type": "text", "label": "Nome"},

@@ -1,31 +1,40 @@
 {%- set card = product -%}
 <div class="wrap product">
-  {% if product.categories %}
   <nav class="crumbs" aria-label="Você está em">
-    <a href="{{ url_for('home') }}">Início</a>{% for c in product.categories %} / <a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
+    <a href="{{ url_for('home') }}">Início</a>{% for c in product.categories %}<span aria-hidden="true">›</span><a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
   </nav>
-  {% endif %}
   <div class="product__grid">
-    <div class="gallery" tabindex="0" aria-label="Fotos do produto">
-      {% for url in product.images %}<img src="{{ url }}" alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if not loop.first %} loading="lazy"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
+    <div class="gallery">
+      {% if product.images | length > 1 %}
+      <ul class="gallery__thumbs" aria-label="Fotos">
+        {% for url in product.images %}<li><a href="#foto-{{ loop.index }}"><img src="{{ url }}" alt="Foto {{ loop.index }}" width="64" height="64" loading="lazy"></a></li>{% endfor %}
+      </ul>
+      {% endif %}
+      <div class="gallery__main" tabindex="0" aria-label="Fotos do produto">
+        {% for url in product.images %}<img id="foto-{{ loop.index }}" src="{{ url }}" alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if not loop.first %} loading="lazy"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
+      </div>
     </div>
-    <div class="buy">
-      {% if product.brand %}<p class="buy__brand">{{ product.brand }}</p>{% endif %}
+    <div class="info">
+      {% if product.brand %}<p class="info__brand">{{ product.brand }}</p>{% endif %}
       <h1>{{ product.name }}</h1>
-      {% include "snippets/price.html" %}
+      {% if product.sku_id %}<p class="info__code">Cód. {{ product.sku_id }}</p>{% endif %}
       {% if product.skus | length > 1 %}
-      <ul class="skus" aria-label="Opções">
+      <h2 class="info__label">Opções</h2>
+      <ul class="skus">
         {% for s in product.skus %}
-        <li><a href="{{ product.url }}/{{ s.id }}/"{% if s.id == product.sku_id %} aria-current="true"{% endif %}{% if not s.available %} class="skus--out"{% endif %}>{{ s.name }}</a></li>
+        <li><a href="{{ product.url }}/{{ s.id }}/"{% if s.id == product.sku_id %} aria-current="true"{% endif %}{% if not s.available %} class="skus--out"{% endif %}>{{ s.name }}{% if s.price %}<small>{{ s.price | money }}</small>{% endif %}</a></li>
         {% endfor %}
       </ul>
       {% endif %}
+    </div>
+    <div class="buy">
+      {% include "snippets/price.html" %}
       {% if product.available %}
       <form class="buy__form" method="post" action="{{ product.url }}">
         <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
-        <label for="qtd">Quantidade</label>
+        <label class="sr" for="qtd">Quantidade</label>
         <input id="qtd" name="quantity" type="number" min="1" max="99" value="1" inputmode="numeric">
-        <button class="btn" type="submit" name="add_cart" value="1">Adicionar ao carrinho</button>
+        <button class="btn" type="submit" name="add_cart" value="1">Comprar</button>
       </form>
       {% else %}
       <p class="buy__out">Produto indisponível no momento.</p>
@@ -33,10 +42,10 @@
     </div>
   </div>
   {% if product.description %}
-  <section class="product__desc">
+  <section class="panel product__desc">
     <h2>Descrição</h2>
     <div class="rich">{{ product.description }}</div>
   </section>
   {% endif %}
 </div>
-<div class="zone">{% sections "product-bottom", "convertize@product-shelf", "convertize@html", "convertize@banner" %}</div>
+<div class="zone">{% sections "product-bottom", "convertize@product-shelf", "convertize@html", "convertize@banner", "convertize@app-download" %}</div>

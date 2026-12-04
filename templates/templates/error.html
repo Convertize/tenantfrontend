@@ -1,13 +1,15 @@
 <div class="wrap error">
-  <p class="error__code" aria-hidden="true">{{ error.status }}</p>
-  <h1>{{ error.title }}</h1>
-  <p>{{ error.message }}</p>
-  {% if error.status == 404 %}
-  <form class="search search--big" action="/busca/" method="get" role="search">
-    <label class="sr" for="busca404">Buscar produtos</label>
-    <input id="busca404" name="q" type="search" placeholder="O que você procura?">
-    <button type="submit">Buscar</button>
-  </form>
-  {% endif %}
-  <p><a class="btn" href="{{ url_for('home') }}">Voltar para a loja</a></p>
+  <div class="panel">
+    <p class="error__code" aria-hidden="true">{{ error.status }}</p>
+    <h1>{{ error.title }}</h1>
+    <p>{{ error.message }}</p>
+    {% if error.status == 404 %}
+    <form class="search search--big" action="/busca/" method="get" role="search">
+      <label class="sr" for="busca404">Buscar produtos</label>
+      <input id="busca404" name="q" type="search" placeholder="O que você procura?">
+      <button type="submit">Buscar</button>
+    </form>
+    {% endif %}
+    <p><a class="btn" href="{{ url_for('home') }}">Voltar para a loja</a></p>
+  </div>
 </div>

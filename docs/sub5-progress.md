@@ -24,16 +24,17 @@ renderização: `src/convertize/themes/tests/test_base_theme.py` na branch `feat
 
 | Arquivo | Zonas |
 |---|---|
-| `layout/theme.html` | `header` (abaixo do topo), `footer` |
+| `layout/theme.html` | `nav` (barra de atalhos), `header` (abaixo do topo), `footer` (bloco de cor, uma section por coluna), `footer-bottom` (pagamentos e selos) |
 | `templates/index.html` | `home` |
 | `templates/collection.html` (busca, categoria, marca, coleção) | `collection-top` (banner, HTML, grade) |
 | `templates/product.html` | `product-bottom` (prateleira, HTML, banner) |
-| `templates/page.html` | — |
+| `templates/page.html` | `page-bottom` |
 | `templates/seller.html` | `seller` |
 | `templates/error.html` (404, 403, 500) | — |
 
 Sections nativas (`templates/sections/`): `convertize@banner`, `convertize@banner-carousel`,
-`convertize@html`, `convertize@product-shelf`, `convertize@category-grid`.
+`convertize@html`, `convertize@product-shelf`, `convertize@category-grid`, `convertize@nav-links`,
+`convertize@benefits`, `convertize@promo-grid`, `convertize@brand-strip`, `convertize@app-download`.
 
 ## Validação
 
@@ -43,3 +44,43 @@ THEME_V2_ROOT=~/Projects/tenantfrontend-v2/templates CONVERTIZE_CONF=$HOME/.conv
   ~/Projects/convertize-fase3/.venv/bin/python -m pytest -q -p no:cacheprovider \
   src/convertize/themes/tests/test_base_theme.py
 ```
+
+## Visual a partir do layout de referência (04/12)
+
+Referência: arquivo do Figma "Morifarma-V2" (node 236-6569), frames Home2 (desktop), Home — mobile,
+Produto — desktop. O tema não leva nada da marca (logo, nome, fotos, textos, cores); só o layout.
+
+Paleta padrão do tema (todas configuráveis no `manifest.json`; contraste AA conferido):
+
+| Token | Padrão | Uso | Contraste |
+|---|---|---|---|
+| `--color-primary` | `#0d6e78` | botões, links, ícones, busca | 5,97:1 com branco |
+| `--color-secondary` | `#17324d` | faixa de aviso | 13,1:1 com branco |
+| `--color-offer` | `#c2371f` | selo de desconto, atalho em destaque, contador do carrinho | 5,44:1 com branco |
+| `--color-header-bg` | `#ffffff` | fundo do topo | — |
+| `--color-footer-bg` | `#17324d` | bloco do rodapé (texto branco) | 13,1:1 |
+| `--color-text` | `#1c2830` | texto | 15,1:1 no branco, 13,9:1 no fundo |
+| `--color-muted` | `#5b6770` | texto secundário | 5,8:1 no branco, 5,35:1 no fundo |
+| `--color-bg` | `#f4f6f7` | fundo da página | — |
+| `--color-surface` | `#ffffff` | cartões | — |
+| `--color-border` | `#dde3e6` | bordas | — |
+
+Paleta da referência (amostrada a olho no Figma; exemplo de configuração para a loja aplicar):
+`color_primary` / `color_secondary` / `color_footer_bg` = `#2c3e8f` (azul-marinho), `color_offer` = `#e3262b`
+(vermelho) ou `#1e8a3e` (verde do selo de desconto), `color_bg` = `#f5f6f8`; amarelo `#ffd400` só como
+destaque de texto na faixa (o tema não tem esse token).
+
+- Ruling: categorias em círculo e faixa de marcas cobertas por `convertize@category-grid` (formato cartões/círculos) e `convertize@brand-strip` (círculos/logos pequenos, também usado para pagamentos e selos), sem `convertize@category-circles` à parte — custo: um select a mais no editor.
+- Ruling: rodapé = zona `footer` em grade (cada section `convertize@html` vira uma coluna de links) + zona `footer-bottom` (pagamentos e selos) + texto legal (`legal_text`) — custo: o lojista monta as colunas como HTML.
+- Ruling: sem newsletter no rodapé: o cadastro (`plugin_newsletters:add`) tem prefixo variável e responde com template do convertizev1 — custo: bloco da referência fica de fora até o contrato ter a rota.
+- Ruling: botão "+" do card e "Comprar" do produto = POST `add_cart` na URL do produto (sem JS) — custo: recarrega a página; produto com opções de grade/kit não entra por ele.
+- Ruling: menu do topo é a barra de atalhos (section) que rola para o lado no celular, sem menu sanfona — custo: sem árvore de categorias (fora do contrato).
+- Ruling: lojas de app como botões de texto (sem logos de terceiros nem imagens embutidas) — custo: menos parecido com os selos oficiais; o lojista pode trocar por imagem via `convertize@html`.
+- Ruling: banners em mosaico (`convertize@promo-grid`) têm alturas fixas (150px) — custo: imagem cortada (`object-fit: cover`) se a proporção for muito diferente.
+
+Fora (dados fora do contrato ou da plataforma): "compre pelo vídeo"; benefício/desconto do
+laboratório por CPF e overlays de CPF; CEP no topo e cálculo de frete na página do produto;
+contador de "oferta relâmpago"; selo "Leve 2, pague menos" e preço por unidade; aviso de
+venda sob prescrição e ficha técnica (princípio ativo, registro MS); bloco da marca e tamanho do
+texto na descrição; carrinho com valor no topo (o contrato só traz `item_count`); redes sociais
+com ícones; páginas "Institucional" (LP com etapas e FAQ) montam-se com sections no CMS.

@@ -1,10 +1,15 @@
 {%- set s = theme.settings -%}
 {%- set fonts = {
+  "system": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   "humanist": "'Avenir Next', Avenir, 'Segoe UI', 'Helvetica Neue', Ubuntu, Roboto, sans-serif",
-  "system": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   "rounded": "ui-rounded, 'SF Pro Rounded', 'Varela Round', 'Arial Rounded MT Bold', 'Segoe UI', sans-serif",
   "serif": "Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif",
 } -%}
+{%- set colors = [
+  ("primary", "#0d6e78"), ("secondary", "#17324d"), ("offer", "#c2371f"),
+  ("header_bg", "#ffffff"), ("footer_bg", "#17324d"), ("text", "#1c2830"), ("muted", "#5b6770"),
+  ("bg", "#f4f6f7"), ("surface", "#ffffff"), ("border", "#dde3e6"),
+] -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -12,41 +17,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ page_title }}</title>
 <link rel="stylesheet" href="{{ 'style.css' | asset_url }}">
-<style>:root{--c-primary:{{ s.color_primary or '#0d6b57' }};--c-offer:{{ s.color_offer or '#e0482b' }};--c-text:{{ s.color_text or '#1b2b2e' }};--font:{{ fonts.get(s.font, fonts.humanist) | safe }}}</style>
+<style>:root{ {%- for key, default in colors %}--color-{{ key | replace('_', '-') }}:{{ s['color_' ~ key] or default }};{% endfor %}--font:{{ fonts.get(s.font, fonts.system) | safe }}}</style>
 </head>
-<body>
+<body id="topo">
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-{% if s.announcement %}<p class="announcement">{{ s.announcement }}</p>{% endif %}
+{% if s.announcement %}
+<p class="announcement">{% if s.announcement_link %}<a href="{{ s.announcement_link }}">{{ s.announcement }} <span aria-hidden="true">›</span></a>{% else %}{{ s.announcement }}{% endif %}</p>
+{% endif %}
 <header class="header">
   <div class="wrap header__row">
     <a class="logo" href="{{ url_for('home') }}">
-      {%- if s.logo %}<img src="{{ s.logo }}" alt="{{ store.name }}" width="{{ s.logo_width or 140 }}">{% else %}{{ store.name }}{% endif -%}
+      {%- if s.logo %}<img src="{{ s.logo }}" alt="{{ store.name }}" width="{{ s.logo_width or 150 }}">{% else %}{{ store.name }}{% endif -%}
     </a>
     <form class="search" action="/busca/" method="get" role="search">
       <label class="sr" for="busca">Buscar produtos</label>
-      <input id="busca" name="q" type="search" placeholder="Buscar remédio, marca ou sintoma" value="{{ query or '' }}" autocomplete="off">
+      <input id="busca" name="q" type="search" placeholder="O que você procura?" value="{{ query or '' }}" autocomplete="off">
       <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </form>
     <nav class="actions" aria-label="Sua conta">
       <a href="{{ url_for('account') if customer.logged_in else url_for('login') }}">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 18.5c1.3-2.2 3.2-3.2 5.5-3.2s4.2 1 5.5 3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         <span>{{ ('Olá, ' ~ customer.first_name) if customer.logged_in and customer.first_name else ('Minha conta' if customer.logged_in else 'Entrar') }}</span>
       </a>
       <a href="{{ url_for('cart') }}#/carrinho" class="cart">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="18" cy="20" r="1.5" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9h18l-2 11H5L3 9Z M8 9l4-6 4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
         <span>Carrinho</span>
-        {%- if cart.item_count %}<b class="cart__count" aria-label="{{ cart.item_count }} itens">{{ cart.item_count }}</b>{% endif %}
+        {%- if cart.item_count %}<b class="cart__count"><span class="sr">itens no carrinho: </span>{{ cart.item_count }}</b>{% endif %}
       </a>
     </nav>
   </div>
+  <div class="zone zone--nav">{% sections "nav", "convertize@nav-links" %}</div>
 </header>
 <div class="zone zone--top">{% sections "header" %}</div>
 <main id="conteudo" class="main">
 {{ content_for_layout }}
 </main>
 <footer class="footer">
-  <div class="zone">{% sections "footer" %}</div>
-  <p class="wrap footer__legal">{{ store.name }}</p>
+  <div class="footer__main">
+    <div class="wrap zone zone--footer">{% sections "footer" %}</div>
+  </div>
+  <div class="footer__bottom">
+    <div class="wrap zone zone--footer-bottom">{% sections "footer-bottom", "convertize@brand-strip", "convertize@html" %}</div>
+    <div class="wrap footer__legal">
+      <div>{% if s.legal_text %}{{ s.legal_text }}{% else %}<p>{{ store.name }}</p>{% endif %}</div>
+      <a class="footer__top" href="#topo">Voltar ao topo <span aria-hidden="true">↑</span></a>
+    </div>
+  </div>
 </footer>
 </body>
 </html>

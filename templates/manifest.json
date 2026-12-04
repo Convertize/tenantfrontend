@@ -7,27 +7,41 @@
     "convertize@banner-carousel": "v1",
     "convertize@html": "v1",
     "convertize@product-shelf": "v1",
-    "convertize@category-grid": "v1"
+    "convertize@category-grid": "v1",
+    "convertize@nav-links": "v1",
+    "convertize@benefits": "v1",
+    "convertize@promo-grid": "v1",
+    "convertize@brand-strip": "v1",
+    "convertize@app-download": "v1"
   },
   "disabled": [],
   "settings": [
     {"id": "logo", "type": "image", "label": "Logo (sem logo, aparece o nome da loja)"},
-    {"id": "logo_width", "type": "number", "label": "Largura do logo (px)", "min": 60, "max": 320, "default": 140},
-    {"id": "color_primary", "type": "color", "label": "Cor principal (botões, links, cabeçalho)", "default": "#0d6b57"},
-    {"id": "color_offer", "type": "color", "label": "Cor das ofertas (desconto)", "default": "#e0482b"},
-    {"id": "color_text", "type": "color", "label": "Cor do texto", "default": "#1b2b2e"},
+    {"id": "logo_width", "type": "number", "label": "Largura do logo (px)", "min": 60, "max": 320, "default": 150},
+    {"id": "color_primary", "type": "color", "label": "Cor principal (botões, links, busca)", "default": "#0d6e78"},
+    {"id": "color_secondary", "type": "color", "label": "Cor secundária (faixa de aviso, destaques)", "default": "#17324d"},
+    {"id": "color_offer", "type": "color", "label": "Cor das ofertas (selo de desconto)", "default": "#c2371f"},
+    {"id": "color_header_bg", "type": "color", "label": "Fundo do topo", "default": "#ffffff"},
+    {"id": "color_footer_bg", "type": "color", "label": "Fundo do rodapé (texto em branco)", "default": "#17324d"},
+    {"id": "color_text", "type": "color", "label": "Cor do texto", "default": "#1c2830"},
+    {"id": "color_muted", "type": "color", "label": "Cor do texto secundário", "default": "#5b6770"},
+    {"id": "color_bg", "type": "color", "label": "Fundo da página", "default": "#f4f6f7"},
+    {"id": "color_surface", "type": "color", "label": "Fundo dos cartões", "default": "#ffffff"},
+    {"id": "color_border", "type": "color", "label": "Cor das bordas", "default": "#dde3e6"},
     {
       "id": "font",
       "type": "select",
       "label": "Fonte",
-      "default": "humanist",
+      "default": "system",
       "options": [
-        {"value": "humanist", "label": "Humanista (padrão)"},
-        {"value": "system", "label": "Do sistema"},
+        {"value": "system", "label": "Do sistema (padrão)"},
+        {"value": "humanist", "label": "Humanista"},
         {"value": "rounded", "label": "Arredondada"},
         {"value": "serif", "label": "Serifada"}
       ]
     },
-    {"id": "announcement", "type": "text", "label": "Faixa de aviso no topo (vazio = sem faixa)"}
+    {"id": "announcement", "type": "text", "label": "Faixa de aviso no topo (vazio = sem faixa)"},
+    {"id": "announcement_link", "type": "url", "label": "Link da faixa de aviso"},
+    {"id": "legal_text", "type": "richtext", "label": "Texto legal do rodapé (razão social, CNPJ, farmacêutico responsável)"}
   ]
 }

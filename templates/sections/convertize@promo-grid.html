@@ -1,0 +1,62 @@
+{%- set st = section.settings -%}
+{% if section.blocks %}
+<div class="cz-promo">
+  {% if st.title %}<h2 class="cz-promo__title">{{ st.title }}</h2>{% endif %}
+  <ul class="cz-promo__grid cz-promo__grid--{{ st.layout or 'mosaic' }}">
+    {% for b in section.blocks %}{% set it = b.settings %}{% if it.image %}
+    <li>{% if it.link %}<a href="{{ it.link }}">{% endif %}<img src="{{ it.image }}" alt="{{ it.alt }}" loading="lazy">{% if it.link %}</a>{% endif %}</li>
+    {% endif %}{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% stylesheet %}
+.cz-promo { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-promo__title { font-size: 1.25rem; margin: 0 0 12px; }
+.cz-promo__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+.cz-promo__grid li, .cz-promo__grid a { display: block; height: 100%; }
+.cz-promo__grid img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius, 10px); }
+.cz-promo__grid--mosaic li { height: 150px; }
+.cz-promo__grid--mosaic li:nth-child(3n+1) { grid-column: 1 / -1; }
+.cz-promo__grid--tiles img { aspect-ratio: 5 / 6; }
+.cz-promo__grid--tiles { grid-auto-flow: column; grid-auto-columns: 40%; grid-template-columns: none; overflow-x: auto; }
+@media (min-width: 900px) {
+  .cz-promo__grid--mosaic { grid-template-columns: 1fr 1.6fr 2.7fr; grid-template-rows: 150px 150px; }
+  .cz-promo__grid--mosaic li { height: auto; }
+  .cz-promo__grid--mosaic li:nth-child(3n+1) { grid-column: auto; }
+  .cz-promo__grid--mosaic li:first-child { grid-row: 1 / 3; }
+  .cz-promo__grid--mosaic li:nth-child(4) { grid-column: 3; grid-row: 1 / 3; }
+  .cz-promo__grid--tiles { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); overflow: visible; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Banners em grade",
+  "settings": [
+    {"id": "title", "type": "text", "label": "Título (opcional)"},
+    {
+      "id": "layout",
+      "type": "select",
+      "label": "Arranjo",
+      "default": "mosaic",
+      "options": [
+        {"value": "mosaic", "label": "Mosaico (1 alto, 2 empilhados e 1 largo)"},
+        {"value": "tiles", "label": "Peças iguais lado a lado"}
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        {"id": "image", "type": "image", "label": "Imagem"},
+        {"id": "link", "type": "url", "label": "Link"},
+        {"id": "alt", "type": "text", "label": "Texto alternativo (o que a imagem mostra)"}
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

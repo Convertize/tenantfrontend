@@ -1,10 +1,17 @@
 {#- card: id, name, url, brand, image, price, list_price, available -#}
 <article class="card{% if not card.available %} card--out{% endif %}">
-  <a class="card__link" href="{{ card.url }}">
-    <span class="card__media">{% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</span>
-    {% if card.brand %}<span class="card__brand">{{ card.brand }}</span>{% endif %}
-    <span class="card__name">{{ card.name }}</span>
-  </a>
+  <div class="card__media">
+    <a href="{{ card.url }}" tabindex="-1" aria-hidden="true">{% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</a>
+    {% if card.available %}
+    <form method="post" action="{{ card.url }}">
+      <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+      <input type="hidden" name="quantity" value="1">
+      <button class="card__add" type="submit" name="add_cart" value="1" aria-label="Adicionar {{ card.name }} ao carrinho"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </form>
+    {% endif %}
+  </div>
+  <a class="card__name" href="{{ card.url }}">{{ card.name }}</a>
+  {% if card.brand %}<span class="card__brand">{{ card.brand }}</span>{% endif %}
   {% include "snippets/price.html" %}
   {% if not card.available %}<p class="card__out">Indisponível</p>{% endif %}
 </article>

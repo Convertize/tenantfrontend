@@ -1,0 +1,48 @@
+{%- set st = section.settings -%}
+<div class="cz-app">
+  <div class="cz-app__box">
+    <div class="cz-app__text">
+      <h2>{{ st.title or "Baixe o app" }}</h2>
+      {% if st.text %}<p>{{ st.text }}</p>{% endif %}
+    </div>
+    {% if st.image %}<img class="cz-app__img" src="{{ st.image }}" alt="" loading="lazy">{% endif %}
+    <div class="cz-app__get">
+      {% if st.qr_image %}<img class="cz-app__qr" src="{{ st.qr_image }}" alt="QR Code para baixar o aplicativo" width="96" height="96" loading="lazy">{% endif %}
+      <div class="cz-app__stores">
+        {% if st.app_store %}<a href="{{ st.app_store }}">Baixar na App Store</a>{% endif %}
+        {% if st.google_play %}<a href="{{ st.google_play }}">Disponível no Google Play</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+.cz-app { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-app__box { display: grid; gap: 16px; align-items: center; padding: 20px; border-radius: var(--radius, 10px); background: color-mix(in srgb, var(--color-primary, #0d6e78) 9%, var(--color-surface, #fff)); }
+.cz-app__text h2 { margin: 0; font-size: 1.5rem; }
+.cz-app__text p { margin: 4px 0 0; color: var(--color-muted, #5b6770); }
+.cz-app__img { display: none; max-height: 180px; width: auto; justify-self: center; }
+.cz-app__get { display: flex; align-items: center; gap: 14px; }
+.cz-app__qr { display: none; border-radius: 6px; background: #fff; }
+.cz-app__stores { display: flex; flex-wrap: wrap; gap: 8px; }
+.cz-app__stores a { padding: 9px 14px; border-radius: 8px; background: var(--color-text, #1c2830); color: #fff; font-size: .8125rem; font-weight: 600; text-decoration: none; }
+@media (min-width: 900px) {
+  .cz-app__box { grid-template-columns: 1fr auto auto; padding: 20px 40px; }
+  .cz-app__img, .cz-app__qr { display: block; }
+  .cz-app__stores { flex-direction: column; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Baixe o app",
+  "settings": [
+    {"id": "title", "type": "text", "label": "Título", "default": "Baixe o app"},
+    {"id": "text", "type": "text", "label": "Texto", "default": "E confira ofertas exclusivas"},
+    {"id": "image", "type": "image", "label": "Imagem do celular (opcional)"},
+    {"id": "qr_image", "type": "image", "label": "QR Code (aparece no computador)"},
+    {"id": "app_store", "type": "url", "label": "Link da App Store"},
+    {"id": "google_play", "type": "url", "label": "Link do Google Play"}
+  ]
+}
+{% endschema %}

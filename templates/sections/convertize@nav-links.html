@@ -1,0 +1,41 @@
+{% if section.blocks %}
+<nav class="cz-nav" aria-label="{{ section.settings.label or 'Atalhos' }}">
+  <ul class="cz-nav__list">
+    {% for b in section.blocks %}{% set it = b.settings %}{% if it.label %}
+    <li><a class="cz-nav__link{% if it.highlight %} cz-nav__link--hl{% endif %}" href="{{ it.link or '#' }}">{{ it.label }}</a></li>
+    {% endif %}{% endfor %}
+  </ul>
+</nav>
+{% endif %}
+
+{% stylesheet %}
+.cz-nav { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 22px; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.cz-nav__list::-webkit-scrollbar { display: none; }
+.cz-nav__link { display: block; padding: 10px 0; font-size: .875rem; color: var(--color-text, #1c2830); text-decoration: none; }
+.cz-nav__link:hover { color: var(--color-primary, #0d6e78); }
+.cz-nav__link--hl { margin: 5px 0; padding: 5px 14px; border-radius: 999px; background: var(--color-offer, #c2371f); color: #fff; font-weight: 700; }
+.cz-nav__link--hl:hover { color: #fff; }
+.cz-nav li:last-child:has(.cz-nav__link--hl) { margin-left: auto; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Barra de atalhos",
+  "settings": [
+    {"id": "label", "type": "text", "label": "Nome da barra (para leitores de tela)", "default": "Atalhos"}
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Atalho",
+      "settings": [
+        {"id": "label", "type": "text", "label": "Texto"},
+        {"id": "link", "type": "url", "label": "Link"},
+        {"id": "highlight", "type": "checkbox", "label": "Destacar (cor das ofertas)"}
+      ]
+    }
+  ],
+  "max_blocks": 16
+}
+{% endschema %}

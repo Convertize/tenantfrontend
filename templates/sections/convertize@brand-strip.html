@@ -1,0 +1,55 @@
+{%- set st = section.settings -%}
+{% if section.blocks %}
+<div class="cz-brands cz-brands--{{ st.style or 'circles' }}">
+  {% if st.title %}<h2 class="cz-brands__title">{{ st.title }}</h2>{% endif %}
+  <ul class="cz-brands__list">
+    {% for b in section.blocks %}{% set it = b.settings %}{% if it.image %}
+    <li>{% if it.link %}<a href="{{ it.link }}">{% endif %}<img src="{{ it.image }}" alt="{{ it.alt }}" loading="lazy">{% if it.link %}</a>{% endif %}</li>
+    {% endif %}{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+{% stylesheet %}
+.cz-brands { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-brands__title { font-size: 1.25rem; margin: 0 0 12px; }
+.cz-brands__list { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; }
+.cz-brands__list li { flex: none; }
+.cz-brands__list a { display: block; }
+.cz-brands--circles .cz-brands__list { justify-content: space-between; }
+.cz-brands--circles img { display: block; width: 76px; height: 76px; object-fit: contain; padding: 14px; border-radius: 50%; background: var(--color-surface, #fff); border: 1px solid var(--color-border, #dde3e6); }
+.cz-brands--logos .cz-brands__title { font-size: .875rem; margin-bottom: 8px; }
+.cz-brands--logos .cz-brands__list { flex-wrap: wrap; gap: 8px; }
+.cz-brands--logos img { display: block; height: 28px; width: auto; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Faixa de marcas e selos",
+  "settings": [
+    {"id": "title", "type": "text", "label": "Título (opcional)"},
+    {
+      "id": "style",
+      "type": "select",
+      "label": "Formato",
+      "default": "circles",
+      "options": [
+        {"value": "circles", "label": "Marcas em círculos"},
+        {"value": "logos", "label": "Logos pequenos (pagamentos, selos)"}
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {"id": "image", "type": "image", "label": "Imagem"},
+        {"id": "alt", "type": "text", "label": "Nome (texto alternativo)"},
+        {"id": "link", "type": "url", "label": "Link (opcional)"}
+      ]
+    }
+  ],
+  "max_blocks": 24
+}
+{% endschema %}

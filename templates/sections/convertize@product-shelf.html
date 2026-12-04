@@ -8,19 +8,31 @@
       {% if st.title %}<h2 class="cz-shelf__title">{{ st.title }}</h2>{% endif %}
       {% if st.subtitle %}<p class="cz-shelf__sub">{{ st.subtitle }}</p>{% endif %}
     </div>
-    {% if listing and listing.url and not st.products %}<a class="cz-shelf__all" href="{{ listing.url }}">Ver todos</a>{% endif %}
+    {% if listing and listing.url and not st.products %}<a class="cz-shelf__all" href="{{ listing.url }}">Ver todos <span aria-hidden="true">›</span></a>{% endif %}
   </div>
   <ul class="cz-shelf__list">
     {% for p in items %}
     <li class="cz-shelf__item">
-      <a class="cz-shelf__link" href="{{ p.url }}">
-        <span class="cz-shelf__media">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</span>
-        <span class="cz-shelf__name">{{ p.name }}</span>
-      </a>
-      <p class="cz-shelf__price">
-        {%- if p.list_price and p.price %}<span class="cz-capsule"><span>-{{ ((1 - p.price / p.list_price) * 100) | round | int }}%</span><s>{{ p.list_price | money }}</s></span>{% endif -%}
-        <b>{{ p.price | money }}</b>
-      </p>
+      <div class="cz-shelf__media">
+        <a href="{{ p.url }}" tabindex="-1" aria-hidden="true">{% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy" width="240" height="240">{% endif %}</a>
+        {% if p.available %}
+        <form method="post" action="{{ p.url }}">
+          <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+          <input type="hidden" name="quantity" value="1">
+          <button class="cz-shelf__add" type="submit" name="add_cart" value="1" aria-label="Adicionar {{ p.name }} ao carrinho"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+        </form>
+        {% endif %}
+      </div>
+      <a class="cz-shelf__name" href="{{ p.url }}">{{ p.name }}</a>
+      {% if p.brand %}<span class="cz-shelf__brand">{{ p.brand }}</span>{% endif %}
+      <div class="cz-shelf__price">
+        {%- if p.list_price and p.price %}
+        <span class="cz-shelf__off"><span aria-hidden="true">↓</span> {{ ((1 - p.price / p.list_price) * 100) | round | int }}%<span class="cz-sr"> de desconto</span></span>
+        <s><span class="cz-sr">De </span>{{ p.list_price | money }}</s>
+        {%- endif %}
+        <strong>{{ p.price | money }}</strong>
+        {% if not p.available %}<span class="cz-shelf__out">Indisponível</span>{% endif %}
+      </div>
     </li>
     {% endfor %}
   </ul>
@@ -29,27 +41,31 @@
 
 {% stylesheet %}
 .cz-shelf { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
-.cz-shelf__head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: .75rem; }
+.cz-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cz-shelf__head { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .cz-shelf__title { font-size: 1.25rem; margin: 0; }
-.cz-shelf__sub { margin: .15rem 0 0; color: #5b6b6e; }
-.cz-shelf__all { white-space: nowrap; font-weight: 600; }
-.cz-shelf__list { list-style: none; margin: 0; padding: 0 0 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(152px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+.cz-shelf__sub { margin: 2px 0 0; color: var(--color-muted, #5b6770); }
+.cz-shelf__all { white-space: nowrap; font-weight: 600; color: var(--color-primary, #0d6e78); text-decoration: none; }
+.cz-shelf__list { list-style: none; margin: 0; padding: 0 0 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 44%); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
 .cz-shelf--grid .cz-shelf__list { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); overflow: visible; }
 @media (min-width: 720px) {
-  .cz-shelf__list { grid-auto-columns: calc((100% - 48px) / 5); }
+  .cz-shelf__list { grid-auto-columns: calc((100% - 60px) / 6); }
   .cz-shelf--grid .cz-shelf__list { grid-template-columns: repeat(4, 1fr); }
 }
-@media (min-width: 1000px) { .cz-shelf--grid .cz-shelf__list { grid-template-columns: repeat(5, 1fr); } }
-.cz-shelf__item { scroll-snap-align: start; display: flex; flex-direction: column; gap: 6px; padding: 10px; background: #fff; border: 1px solid #dde5e3; border-radius: var(--radius, 12px); }
-.cz-shelf__link { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
-.cz-shelf__media { aspect-ratio: 1; display: grid; place-items: center; }
-.cz-shelf__media img { max-width: 100%; height: auto; object-fit: contain; }
-.cz-shelf__name { font-size: .9rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.cz-shelf__price { margin: auto 0 0; display: flex; flex-direction: column; gap: 4px; font-variant-numeric: tabular-nums; }
-.cz-shelf__price b { font-size: 1.1rem; }
-.cz-capsule { align-self: start; display: inline-flex; border-radius: 999px; overflow: hidden; font-size: .75rem; border: 1px solid var(--c-offer, #e0482b); }
-.cz-capsule span { background: var(--c-offer, #e0482b); color: #fff; font-weight: 700; padding: 1px 7px 1px 8px; }
-.cz-capsule s { padding: 1px 8px 1px 6px; color: #5b6b6e; }
+@media (min-width: 1000px) { .cz-shelf--grid .cz-shelf__list { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 720px) and (max-width: 999px) { .cz-shelf__list { grid-auto-columns: calc((100% - 36px) / 4); } }
+.cz-shelf__item { scroll-snap-align: start; display: flex; flex-direction: column; gap: 4px; padding: 10px; background: var(--color-surface, #fff); border: 1px solid var(--color-border, #dde3e6); border-radius: var(--radius, 10px); }
+.cz-shelf__media { position: relative; aspect-ratio: 1; margin-bottom: 6px; }
+.cz-shelf__media > a { display: grid; place-items: center; height: 100%; }
+.cz-shelf__media img { max-width: 100%; max-height: 100%; height: auto; object-fit: contain; }
+.cz-shelf__add { position: absolute; right: 0; bottom: 0; width: 38px; height: 38px; display: grid; place-items: center; border: 2px solid var(--color-surface, #fff); border-radius: 50%; background: var(--color-primary, #0d6e78); color: #fff; cursor: pointer; }
+.cz-shelf__name { color: var(--color-text, #1c2830); text-decoration: none; font-size: .875rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
+.cz-shelf__brand { font-size: .75rem; color: var(--color-muted, #5b6770); }
+.cz-shelf__price { margin-top: auto; padding-top: 6px; display: flex; flex-direction: column; align-items: start; gap: 2px; font-variant-numeric: tabular-nums; }
+.cz-shelf__off { font-size: .75rem; font-weight: 700; color: #fff; background: var(--color-offer, #c2371f); border-radius: 999px; padding: 1px 8px; }
+.cz-shelf__price s { font-size: .75rem; color: var(--color-muted, #5b6770); }
+.cz-shelf__price strong { font-size: 1.125rem; }
+.cz-shelf__out { font-size: .75rem; color: var(--color-muted, #5b6770); }
 {% endstylesheet %}
 
 {% schema %}

@@ -1,13 +1,14 @@
 <div class="wrap listing">
   <header class="listing__head">
+    <nav class="crumbs" aria-label="Você está em"><a href="{{ url_for('home') }}">Início</a><span aria-hidden="true">›</span><span>{% if collection.kind == "search" %}Busca{% else %}{{ collection.title }}{% endif %}</span></nav>
     <h1>{% if collection.kind == "search" %}Busca por “{{ query }}”{% else %}{{ collection.title }}{% endif %}</h1>
     <p class="listing__count">{{ results.total }} {{ "produto" if results.total == 1 else "produtos" }}</p>
     {% if collection.description %}<div class="rich">{{ collection.description }}</div>{% endif %}
   </header>
-  <div class="zone">{% sections "collection-top", "convertize@banner", "convertize@html", "convertize@category-grid" %}</div>
+  <div class="zone">{% sections "collection-top", "convertize@banner", "convertize@html", "convertize@category-grid", "convertize@promo-grid" %}</div>
   <div class="listing__body">
     {% if facets %}
-    <details class="facets" open>
+    <details class="facets panel" open>
       <summary>Filtrar</summary>
       {% for facet in facets %}
       <fieldset class="facet">
@@ -33,8 +34,8 @@
       </div>
       {% include "snippets/pagination.html" %}
       {% else %}
-      <div class="empty">
-        <p>Nenhum produto encontrado{% if query %} para “{{ query }}”{% endif %}.</p>
+      <div class="empty panel">
+        <p><strong>Nenhum produto encontrado{% if query %} para “{{ query }}”{% endif %}.</strong></p>
         <p>Confira a grafia ou busque pelo nome do princípio ativo ou da marca.</p>
       </div>
       {% endif %}

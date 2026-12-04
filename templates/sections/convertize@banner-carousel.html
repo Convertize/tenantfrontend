@@ -19,15 +19,19 @@
 {% endif %}
 
 {% stylesheet %}
-.cz-carousel { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-carousel { position: relative; max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-carousel__arrow { display: none; position: absolute; top: calc(50% - 34px); width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--color-surface, #fff); color: var(--color-text, #1c2830); box-shadow: 0 2px 8px rgb(0 0 0 / .18); font-size: 22px; line-height: 1; cursor: pointer; }
+.cz-carousel__arrow--prev { left: calc(var(--gap, 16px) - 20px); }
+.cz-carousel__arrow--next { right: calc(var(--gap, 16px) - 20px); }
+@media (min-width: 900px) { .cz-carousel__arrow { display: block; } }
 .cz-carousel__title { font-size: 1.25rem; margin: 0 0 .75rem; }
-.cz-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius, 12px); scroll-behavior: smooth; }
+.cz-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius, 10px); scroll-behavior: smooth; }
 .cz-carousel__track::-webkit-scrollbar { display: none; }
 .cz-carousel__slide { flex: 0 0 100%; scroll-snap-align: start; }
 .cz-carousel__slide img { display: block; width: 100%; height: auto; }
 .cz-carousel__dots { display: flex; justify-content: center; gap: 8px; padding: 10px 0 0; }
-.cz-carousel__dots button { width: 28px; height: 6px; padding: 0; border: 0; border-radius: 3px; background: #c9d3d1; cursor: pointer; }
-.cz-carousel__dots button[aria-current="true"] { background: var(--c-primary, #0d6b57); }
+.cz-carousel__dots button { width: 28px; height: 6px; padding: 0; border: 0; border-radius: 3px; background: var(--color-border, #dde3e6); cursor: pointer; }
+.cz-carousel__dots button[aria-current="true"] { background: var(--color-primary, #0d6e78); }
 @media (prefers-reduced-motion: reduce) { .cz-carousel__track { scroll-behavior: auto; } }
 {% endstylesheet %}
 
@@ -48,6 +52,15 @@ for (var i = 0; i < slides.length; i++) {
   dots.appendChild(b);
 }
 dots.hidden = false;
+[['prev', -1, '‹', 'Slide anterior'], ['next', 1, '›', 'Próximo slide']].forEach(function (a) {
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cz-carousel__arrow cz-carousel__arrow--' + a[0];
+  btn.setAttribute('aria-label', a[3]);
+  btn.textContent = a[2];
+  btn.addEventListener('click', function () { go(current + a[1]); });
+  box.appendChild(btn);
+});
 var mark = function () {
   current = Math.round(track.scrollLeft / track.clientWidth);
   for (var j = 0; j < dots.children.length; j++) dots.children[j].setAttribute('aria-current', j === current ? 'true' : 'false');

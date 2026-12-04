@@ -1,7 +1,8 @@
-{#- price e list_price do card (ou do produto, como card) -#}
-<p class="price">
-  {%- if card.list_price and card.price -%}
-  <span class="capsule" title="Desconto"><span>-{{ ((1 - card.price / card.list_price) * 100) | round | int }}%</span><s>{{ card.list_price | money }}</s></span>
+{#- price e list_price do card (ou do produto) -#}
+<div class="price">
+  {%- if card.list_price and card.price %}
+  <span class="price__off"><span aria-hidden="true">↓</span> {{ ((1 - card.price / card.list_price) * 100) | round | int }}%<span class="sr"> de desconto</span></span>
+  <s class="price__was"><span class="sr">De </span>{{ card.list_price | money }}</s>
   {%- endif %}
-  <span class="price__now">{{ card.price | money }}</span>
-</p>
+  <strong class="price__now">{% if card.list_price and card.price %}<span class="sr">Por </span>{% endif %}{{ card.price | money }}</strong>
+</div>
