@@ -62,7 +62,7 @@ test("comprar no produto usa sdk.cart.add com o sku e atualiza o contador", asyn
 test("card sem sku manda products; erro na API cai no POST normal do form", async () => {
   const t = run({ add: () => Promise.reject(new Error("400")) });
   let resubmitted = null;
-  const card = el({ "data-cvz-item": '{"product": 7, "name": "X"}' });
+  const card = el({ "data-cvz-item": "", "data-cvz-product": "7", "data-cvz-sku": "", "data-cvz-name": "X" });
   const form = el({ "data-cvz-buy": "" }, {
     elements: {}, closest: () => card, requestSubmit: (b) => { resubmitted = b; },
   });

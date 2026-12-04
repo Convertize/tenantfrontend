@@ -1,14 +1,19 @@
 /* Eventos do tema pelo SDK da plataforma (cvz). Sem SDK nada muda: os forms seguem o POST normal.
  * Marcações lidas: #cvz-product (JSON do produto), [data-cvz-search], [data-cvz-list] com
- * [data-cvz-item] (JSON de cada card), form[data-cvz-buy], [data-cvz-cart-count], [data-cvz-status]. */
+ * [data-cvz-item] (card, com data-cvz-product/-sku/-name/-price/-brand), form[data-cvz-buy], [data-cvz-cart-count], [data-cvz-status]. */
 (function () {
   "use strict";
   var cvz = window.cvz;
   if (!cvz) return;
   var dl = (window.dataLayer = window.dataLayer || []);
   var $$ = function (sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); };
-  var data = function (el, attr) {
-    try { return JSON.parse(attr ? el.getAttribute(attr) : el.textContent); } catch (e) { return null; }
+  var data = function (el) {
+    try { return JSON.parse(el.textContent); } catch (e) { return null; }
+  };
+  // card: um data-cvz-* por campo
+  var item = function (el) {
+    var a = function (k) { return el.getAttribute("data-cvz-" + k) || ""; };
+    return { product: Number(a("product")) || null, sku: Number(a("sku")) || null, name: a("name"), price: Number(a("price")) || 0, brand: a("brand") };
   };
 
   // item de lista no formato do plugin GA4 (item_id = sku ou produto)
@@ -39,7 +44,7 @@
 
     $$("[data-cvz-list]").forEach(function (list) {
       var name = list.getAttribute("data-cvz-list");
-      var items = $$("[data-cvz-item]", list).map(function (x, i) { return gaItem(data(x, "data-cvz-item") || {}, i, name); });
+      var items = $$("[data-cvz-item]", list).map(function (x, i) { return gaItem(item(x), i, name); });
       if (items.length) pushList("view_item_list", items, name);
     });
 
@@ -50,7 +55,7 @@
       var list = card.closest("[data-cvz-list]");
       var name = list ? list.getAttribute("data-cvz-list") : "";
       var index = list ? $$("[data-cvz-item]", list).indexOf(card) : 0;
-      pushList("select_item", [gaItem(data(card, "data-cvz-item") || {}, index, name)], name);
+      pushList("select_item", [gaItem(item(card), index, name)], name);
     });
 
     // "Comprar" pelo SDK; qualquer erro = o form segue o POST normal
@@ -58,7 +63,7 @@
       var form = e.target;
       if (!form.hasAttribute("data-cvz-buy") || form.cvzOff) return;
       var holder = form.closest("[data-cvz-item]");
-      var it = holder ? data(holder, "data-cvz-item") : product;
+      var it = holder ? item(holder) : product;
       if (!it) return;
       e.preventDefault();
       var submitter = e.submitter;

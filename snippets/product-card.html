@@ -1,7 +1,7 @@
 {#- card: id, sku_id, name, url, brand, image, price, list_price, available -#}
-<article class="card{% if not card.available %} card--out{% endif %}" data-cvz-item='{{ {"product": card.id, "sku": card.sku_id or none, "name": card.name, "price": card.price, "brand": card.brand} | tojson }}'>
+<article class="card{% if not card.available %} card--out{% endif %}" data-cvz-item data-cvz-product="{{ card.id }}" data-cvz-sku="{{ card.sku_id or '' }}" data-cvz-name="{{ card.name }}" data-cvz-price="{{ card.price or '' }}" data-cvz-brand="{{ card.brand }}">
   <div class="card__media">
-    <a href="{{ card.url }}" tabindex="-1" aria-hidden="true">{% if card.image %}<img src="{{ card.image }}" alt="" loading="lazy" decoding="async" width="240" height="240">{% endif %}</a>
+    <a href="{{ card.url }}" tabindex="-1" aria-hidden="true">{% if card.image %}{% set ss = card.image | image_srcset('small', 'medium') %}<img src="{{ card.image }}"{% if ss %} srcset="{{ ss }}" sizes="(min-width: 1100px) 220px, (min-width: 720px) 30vw, 45vw"{% endif %} alt="" loading="lazy" decoding="async" width="240" height="240">{% endif %}</a>
     {% if card.available %}
     <form method="post" action="{{ card.url }}" data-cvz-buy>
       <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">

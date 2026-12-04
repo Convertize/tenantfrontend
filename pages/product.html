@@ -1,5 +1,5 @@
 {%- set card = product -%}
-<script type="application/json" id="cvz-product">{{ {"type": "product", "product": product.id, "sku": product.sku_id, "name": product.name, "price": product.price, "brand": product.brand, "categories": product.categories | map(attribute="name") | list, "url": product.url} | tojson }}</script>
+<script type="application/json" id="cvz-product">{"type": "product", "product": {{ product.id | tojson }}, "sku": {{ product.sku_id | tojson }}, "name": {{ product.name | tojson }}, "price": {{ product.price | tojson }}, "brand": {{ product.brand | tojson }}, "categories": [{% for c in product.categories %}{{ c.name | tojson }}{% if not loop.last %}, {% endif %}{% endfor %}], "url": {{ product.url | tojson }}}</script>
 <div class="wrap product">
   <nav class="crumbs" aria-label="Você está em">
     <a href="{{ url_for('home') }}">Início</a>{% for c in product.categories %}<span aria-hidden="true">›</span><a href="{{ c.url }}">{{ c.name }}</a>{% endfor %}
@@ -8,11 +8,11 @@
     <div class="gallery">
       {% if product.images | length > 1 %}
       <ul class="gallery__thumbs" aria-label="Fotos">
-        {% for url in product.images %}<li><a href="#foto-{{ loop.index }}"><img src="{{ url }}" alt="Foto {{ loop.index }}" width="64" height="64" loading="lazy" decoding="async"></a></li>{% endfor %}
+        {% for url in product.images %}<li><a href="#foto-{{ loop.index }}"><img src="{{ url | image_url('small') }}" alt="Foto {{ loop.index }}" width="64" height="64" loading="lazy" decoding="async"></a></li>{% endfor %}
       </ul>
       {% endif %}
       <div class="gallery__main" tabindex="0" aria-label="Fotos do produto">
-        {% for url in product.images %}<img id="foto-{{ loop.index }}" src="{{ url }}" alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
+        {% for url in product.images %}{% set ss = url | image_srcset('small', 'medium', 'big', 'large') %}<img id="foto-{{ loop.index }}" src="{{ url | image_url('medium') }}"{% if ss %} srcset="{{ ss }}" sizes="(min-width: 720px) 45vw, 100vw"{% endif %} alt="{{ product.name }}{% if not loop.first %} (foto {{ loop.index }}){% endif %}" width="600" height="600"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>{% else %}<div class="gallery__none"></div>{% endfor %}
       </div>
     </div>
     <div class="info">
