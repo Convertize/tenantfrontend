@@ -1,0 +1,26 @@
+{%- set st = section.settings -%}
+{% if st.video %}
+<div class="cz-video">
+  {% if st.title %}<h2>{% if st.link %}<a href="{{ st.link }}">{{ st.title }}</a>{% else %}{{ st.title }}{% endif %}</h2>{% endif %}
+  {% set video = st.video %}{% set poster = "" %}{% set mode = "auto" if st.autoplay else "click" %}{% set sound = theme.settings.video_sound == "on" %}{% set label = st.title %}{% include "snippets/video.html" %}
+</div>
+{% endif %}
+
+{% stylesheet %}
+.cz-video { max-width: var(--wrap, 1200px); margin: 0 auto; padding: 0 var(--gap, 16px); }
+.cz-video h2 { margin: 0 0 12px; }
+.cz-video h2 a { color: inherit; text-decoration: none; }
+.cz-video .video { aspect-ratio: 16 / 9; border-radius: var(--radius, 10px); overflow: hidden; background: #000; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Vídeo",
+  "settings": [
+    {"id": "video", "type": "video", "label": "Vídeo"},
+    {"id": "title", "type": "text", "label": "Título (opcional)"},
+    {"id": "link", "type": "url", "label": "Link do título (opcional)"},
+    {"id": "autoplay", "type": "checkbox", "label": "Tocar sozinho, sem som, quando aparecer na tela"}
+  ]
+}
+{% endschema %}

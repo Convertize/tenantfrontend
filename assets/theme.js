@@ -107,13 +107,15 @@
       if (product && doc.querySelector("[data-cvz-progressive]")) need("progressive");
     });
 
-    var recs = $$("[data-cvz-recommendations]");
-    if (recs.length && window.IntersectionObserver) {
+    // perto de aparecer na tela: recomendações e vídeo
+    [["recommendations", "recs"], ["video", "video"]].forEach(function (m) {
+      var els = $$("[data-cvz-" + m[0] + "]");
+      if (!els.length || !window.IntersectionObserver) return;
       var io = new IntersectionObserver(function (es) {
-        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); need("recs"); }
+        if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); need(m[1]); }
       }, { rootMargin: "400px" });
-      recs.forEach(function (r) { io.observe(r); });
-    }
+      els.forEach(function (r) { io.observe(r); });
+    });
 
     // [data-cvz-load]: baixa no foco; link (com data-cvz-media) abre a mecânica; form, ela envia
     var mech = function (e) { var t = e.target; return t.closest && t.closest("[data-cvz-load]"); };

@@ -12,7 +12,8 @@
     "convertize@benefits": "v1",
     "convertize@promo-grid": "v1",
     "convertize@brand-strip": "v1",
-    "convertize@app-download": "v1"
+    "convertize@app-download": "v1",
+    "convertize@video": "v1"
   },
   "disabled": [],
   "settings": [
@@ -38,6 +39,28 @@
         {"value": "humanist", "label": "Humanista"},
         {"value": "rounded", "label": "Arredondada"},
         {"value": "serif", "label": "Serifada"}
+      ]
+    },
+    {
+      "id": "card_video",
+      "type": "select",
+      "label": "Vídeo no card do produto (produtos com vídeo próprio)",
+      "default": "badge",
+      "options": [
+        {"value": "off", "label": "Desligado"},
+        {"value": "badge", "label": "Selo de vídeo (padrão)"},
+        {"value": "hover", "label": "Tocar ao passar o mouse"},
+        {"value": "auto", "label": "Tocar sozinho quando aparecer na tela"}
+      ]
+    },
+    {
+      "id": "video_sound",
+      "type": "select",
+      "label": "Som dos vídeos (todo vídeo começa sem som)",
+      "default": "off",
+      "options": [
+        {"value": "off", "label": "Sem som"},
+        {"value": "on", "label": "Com botão de som (só liga quando o cliente clica)"}
       ]
     },
     {"id": "announcement", "type": "text", "label": "Faixa de aviso no topo (vazio = sem faixa)"},

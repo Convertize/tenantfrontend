@@ -51,6 +51,7 @@ Sem JavaScript a loja funciona: "Comprar" é um form POST, a busca é um form GE
 | Mini-carrinho (itens, brindes, cupom, totais, "Finalizar pedido") | `minicart.js` | clique no carrinho do topo, no desktop | `<dialog id="mini-cart">` no layout e `data-cvz-load="minicart"` no link (`data-cvz-media` limita a telas largas); `data-recommendations` liga as recomendações |
 | Recomendações | `recs.js` | perto de aparecer na tela | `[data-cvz-recommendations]` (`data-product`, `data-limit`, `data-intent`, `data-title`) |
 | Favoritos e listas | `wishlist.js` | depois da carga, cliente logado | `[data-cvz-wishlist="<sku>"]` (`snippets/wishlist.html`); `data-cvz-customer` no `<body>` |
+| Vídeo (galeria do produto, card e section "Vídeo") | `video.js` | perto de aparecer na tela; o vídeo só baixa ao tocar | `[data-cvz-video="click\|hover\|auto"]` (`snippets/video.html`); opções `card_video` e `video_sound` do tema |
 | Busca com sugestão e últimas pesquisas | `search.js` | ao focar o campo | `form[data-cvz-load="search"]` com `data-media` (prefixo das imagens) |
 | Desconto progressivo | `progressive.js` | depois da carga, na página do produto | `[data-cvz-progressive]` na área de compra |
 | Frete na página do produto | `freight.js` | ao focar o CEP | `form[data-cvz-load="freight"]` |

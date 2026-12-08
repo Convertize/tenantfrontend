@@ -83,6 +83,17 @@ h1 { font-size: clamp(1.375rem, 3.4vw, 1.75rem); margin: 0 0 8px; }
 .card__brand { font-size: .75rem; color: var(--color-muted); }
 .card .price { margin-top: auto; padding-top: 6px; }
 .card--out .card__media, .card--out .price { opacity: .55; }
+/* vídeo: capa + botão; o tocador entra por assets/video.js */
+.video { position: relative; display: block; width: 100%; height: 100%; }
+.video > img, .video > video, .video > iframe { display: block; width: 100%; height: 100%; object-fit: contain; border: 0; }
+.video__play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; cursor: pointer; }
+.video__sound { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .6) center / 18px no-repeat; cursor: pointer; }
+.video__sound::before { content: "🔇"; font-size: 14px; }
+.video__sound[aria-pressed="true"]::before { content: "🔊"; }
+.card__video { position: absolute; left: 6px; bottom: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; pointer-events: none; }
+/* tocando no card, o selo sai; fica onde o vídeo não toca (toque, economia de movimento) */
+@media (hover: hover) { .card__video--touch { display: none; } }
+@media (prefers-reduced-motion: no-preference) { .card__video--calm { display: none; } }
 .card__out { margin: 0; font-size: .75rem; color: var(--color-muted); }
 
 /* listagem */
@@ -121,6 +132,9 @@ h1 { font-size: clamp(1.375rem, 3.4vw, 1.75rem); margin: 0 0 8px; }
 .gallery__main picture { display: contents; }
 .gallery__main img { flex: 0 0 100%; scroll-snap-align: start; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .gallery__none { width: 100%; aspect-ratio: 1; }
+.gallery__video { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 1; background: #000; }
+.gallery__thumb--video { position: relative; }
+.gallery__thumb--video::after { content: ""; position: absolute; inset: 0; margin: auto; width: 0; height: 0; border: 9px solid transparent; border-left: 14px solid #fff; border-right: 0; filter: drop-shadow(0 0 2px #000); }
 .info__brand { margin: 0 0 4px; font-size: .875rem; font-weight: 600; color: var(--color-primary); }
 .info__code { margin: 0; font-size: .8125rem; color: var(--color-muted); }
 .info__label { font-size: .9375rem; margin: 20px 0 8px; }
