@@ -89,7 +89,8 @@ h1 { font-size: clamp(1.375rem, 3.4vw, 1.75rem); margin: 0 0 8px; }
 .listing__head { padding: 12px 0 4px; }
 .listing__count { margin: 0; color: var(--color-muted); font-size: .875rem; }
 .listing__body { display: grid; gap: 16px; margin-top: 16px; }
-@media (min-width: 900px) { .listing__body { grid-template-columns: 240px 1fr; align-items: start; } }
+/* a coluna de filtros só existe quando há filtros; sem eles a lista ocupa a largura toda */
+@media (min-width: 900px) { .listing__body:has(> .facets) { grid-template-columns: 240px 1fr; align-items: start; } }
 .facets { padding: 8px 16px; }
 .facets summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
 .facet { border: 0; border-top: 1px solid var(--color-border); margin: 0; padding: 8px 0; }
