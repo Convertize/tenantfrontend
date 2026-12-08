@@ -13,7 +13,8 @@
     "convertize@promo-grid": "v1",
     "convertize@brand-strip": "v1",
     "convertize@app-download": "v1",
-    "convertize@video": "v1"
+    "convertize@video": "v1",
+    "convertize@video-shelf": "v1"
   },
   "disabled": [],
   "settings": [
