@@ -2,7 +2,7 @@
 {% if st.video %}
 <div class="cz-video">
   {% if st.title %}<h2>{% if st.link %}<a href="{{ st.link }}">{{ st.title }}</a>{% else %}{{ st.title }}{% endif %}</h2>{% endif %}
-  {% set video = st.video %}{% set poster = "" %}{% set mode = "auto" if st.autoplay else "click" %}{% set sound = theme.settings.video_sound == "on" %}{% set label = st.title %}{% include "snippets/video.html" %}
+  {% set video = st.video %}{% set poster = "" %}{#- YouTube não toca sozinho: sem como pausar fora da tela -#}{% set mode = "auto" if st.autoplay and st.video.source == "hls" else "click" %}{% set eager = false %}{% set sound = theme.settings.video_sound == "on" %}{% set label = st.title %}{% include "snippets/video.html" %}
 </div>
 {% endif %}
 

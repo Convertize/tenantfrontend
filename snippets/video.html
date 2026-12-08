@@ -1,7 +1,7 @@
 {#- video: source, url, poster, fallback, lib (product.media[].video, card.video ou setting do tipo video)
-    poster: imagem de capa (padrão: a do vídeo); mode: click (padrão) | hover | auto; sound; label -#}
+    poster: imagem de capa (padrão: a do vídeo); mode: click (padrão) | hover | auto; sound; label; eager (primeira imagem da página) -#}
 {%- set mode = mode or "click" -%}
 <div class="video" data-cvz-video="{{ mode }}" data-source="{{ video.source }}" data-src="{{ video.url }}" data-fallback="{{ video.fallback }}" data-lib="{{ video.lib }}"{% if sound %} data-sound{% endif %}>
-  <img src="{{ poster or video.poster }}" alt="{{ label or 'Vídeo' }}" loading="lazy" decoding="async">
+  <img src="{{ poster or video.poster }}" alt="{{ label or 'Vídeo' }}"{% if eager %} width="600" height="600" fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>
   {% if mode == "click" %}<button class="video__play" type="button" aria-label="Tocar vídeo{% if label %}: {{ label }}{% endif %}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>{% endif %}
 </div>

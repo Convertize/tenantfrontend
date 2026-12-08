@@ -45,6 +45,13 @@
             var H = window.Hls;
             if (!H || !H.isSupported()) { v.src = mp4; return; }
             var h = new H({ capLevelToPlayerSize: true });
+            // vídeo que não carrega (404, rede): cai no mp4
+            h.on(H.Events.ERROR, function (e, d) {
+              if (!d.fatal) return;
+              h.destroy();
+              v.src = mp4;
+              if (now === v) go(v);
+            });
             h.loadSource(src);
             h.attachMedia(v);
           }, function () { v.src = mp4; }).then(function () { if (now === v) go(v); });
@@ -77,15 +84,15 @@
     // um vídeo por vez
     function play(el) {
       var v = build(el);
-      if (!v.play) return;
       if (now && now !== v) now.pause();
-      now = v;
-      go(v);
+      now = v.play ? v : null; // YouTube (iframe) toca sozinho ao entrar
+      if (now) go(v);
     }
 
     function stop(el) {
       var v = el.cvzVideo;
       if (v && v.pause) v.pause();
+      if (now === v) now = null; // saiu antes de carregar: não começa depois
     }
 
     doc.addEventListener("click", function (e) {
