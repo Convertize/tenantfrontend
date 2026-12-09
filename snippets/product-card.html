@@ -1,4 +1,4 @@
-{#- card: id, sku_id, name, url, brand, image, price, list_price, available, video -#}
+{#- card: id, sku_id, name, url, brand, image, price, list_price, available, video, options -#}
 {%- set cv = (theme.settings.card_video or "badge") if card.video else "off" -%}
 <article class="card{% if not card.available %} card--out{% endif %}" data-cvz-item data-cvz-product="{{ card.id }}" data-cvz-sku="{{ card.sku_id or '' }}" data-cvz-name="{{ card.name }}" data-cvz-price="{{ card.price or '' }}" data-cvz-brand="{{ card.brand }}">
   <div class="card__media">
@@ -12,7 +12,23 @@
     <form method="post" action="{{ card.url }}" data-cvz-buy>
       <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
       <input type="hidden" name="quantity" value="1">
+      {% if card.options %}
+      {#- produto com variação: escolhe aqui mesmo; sem JS o POST leva as opções para a página do produto -#}
+      <details class="card__pick">
+        <summary class="card__add" aria-label="Escolher opções de {{ card.name }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></summary>
+        <div class="card__opts">
+          {% for o in card.options %}
+          <fieldset{% if o.choices | length < 2 %} hidden{% endif %}>
+            <legend>{{ o.title }}</legend>
+            {% for c in o.choices %}<label><input type="radio" name="option_{{ o.id }}" value="{{ c.id }}" required{% if not c.available %} disabled{% endif %}{% if o.choices | length < 2 %} checked{% endif %}><span>{{ c.label }}</span></label>{% endfor %}
+          </fieldset>
+          {% endfor %}
+          <button class="btn" type="submit" name="add_cart" value="1">Adicionar</button>
+        </div>
+      </details>
+      {% else %}
       <button class="card__add" type="submit" name="add_cart" value="1" aria-label="Adicionar {{ card.name }} ao carrinho"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      {% endif %}
     </form>
     {% endif %}
   </div>

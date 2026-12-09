@@ -155,10 +155,15 @@
       e.preventDefault();
       var submitter = e.submitter;
       var qty = Number(form.elements.quantity && form.elements.quantity.value) || 1;
-      var body = it.sku ? { skus: [{ sku: it.sku, quantity: qty }] } : { products: [{ product: it.product, quantity: qty }] };
+      // card com variação: o carrinho acha o sku pelas opções escolhidas
+      var opts = [].map.call(form.querySelectorAll('input[name^="option_"]:checked'), function (i) { return Number(i.value); });
+      var body = opts.length ? { products: [{ product: it.product, quantity: qty, options: opts }] }
+        : it.sku ? { skus: [{ sku: it.sku, quantity: qty }] } : { products: [{ product: it.product, quantity: qty }] };
       form.setAttribute("aria-busy", "true");
       sdk.cart.add(body).then(function () {
         form.removeAttribute("aria-busy");
+        var pick = form.querySelector("details[open]");
+        if (pick) pick.open = false;
         toast(esc(it.name || "Produto") + " adicionado ao carrinho");
       }, function () {
         form.cvzOff = true;
